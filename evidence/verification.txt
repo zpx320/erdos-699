@@ -1,0 +1,11 @@
+2293 factorizations; 831 certified odd primes
+CRT rows: 333 largest: 2140238318123876355
+After polynomial bound: 197 low-label points: []
+CRT rows: 233 polynomial survivors: 90
+Low-label points: [] bad: []
+reverse CRT comparison 4 333
+reverse CRT comparison 5 233
+Surviving bounded-cofactor residue classes: []
+Curves: 752 maximum positive ratio: 67867385039/3
+Both constant comparisons pass.
+142897 rows; 142897 complete factorizations; no surviving low-label point.

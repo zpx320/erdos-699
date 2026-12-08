@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\eps}{\varepsilon}
+\title{Quantitative Bounds and Finiteness Results\\for Erd\H{o}s Problem \#699}
+\author{Erd\H{o}s 699 research project}
+\date{Research preprint, version 0.1 \quad 8 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We study pairs of binomial coefficients in a common row having no common prime as large as the smaller index. At index three we bound the number of exceptional pairs through row $X$ by $O_\eps(X^{15/79+\eps})$. The proof counts integral points in a thin neighborhood of a cubic-root graph and treats the polynomial components of the auxiliary curve separately. Two primitive additive triples yield finiteness under rational $abc$. If $H\le K\rad(abc)^{10/9}$ for every primitive positive triple of height $H$, each exceptional pair satisfies $n\gcd(n,j)^{48}<2^{900}K^{69}$. A numerical choice of $K$ is conditional on an explicit statement announced by Alp\"oge. Offline certificates exclude all rows up to $2^{64}$ at index three and $2^{1024}$ at indices four and five. The higher rows at these indices remain open in this work.
+\end{abstract}
+\section{Problem and scope}
+Erd\H{o}s and Szekeres \cite{es} asked whether for $1\le i<j\le n/2$ there always exists a prime $p\ge i$ dividing both $\binom ni$ and $\binom nj$. Call a triple \emph{bad} if no such prime exists. Write $B_3(X)$ for the number of bad pairs $(n,j)$ at $i=3$, $n\le X$. Replacing $p\ge i$ by $p>i$ changes the question even at $(n,i,j)=(10,3,5)$, where the gcd is $12$.
+
+Bergman's work on common divisors covers the existence of a common prime \cite{berg}. Price's work and the manuscripts of van Doorn and Rocca developed restrictions on the index and polynomial vanishing conditions, including finiteness at fixed $i\ge4$ \cite{bloom,vdr}. Plasma AI records exclusions at $i=7$ and $i\ge9$, and a cubic search through $10^{19}$ \cite{plasma}. We use the following specific earlier reduction: every bad cubic pair satisfies
+\begin{equation}
+ n=2^t A,\quad A\text{ odd},\quad t\ge2,\quad 3A^3<2^t,\quad 4\le j<n/2 .
+ \label{reduction}
+\end{equation}
+Sections 5--6 of \cite{cutoff} give the endpoint argument and cubic discriminant proof. We use this cited result as a lemma. The counting argument, the two-triple height calculation and the archived searches are the contributions examined here. We claim no priority for the sparse family, the Lucas sieve or the use of an auxiliary polynomial on the residue triangle. External searches concern different thresholds and index ranges; see also \cite{atlas,formal}.
+
+\section{Arithmetic of a cubic exceptional pair}
+Put $c=n-j$, $L=n-1$, $S=n-2$, $T=S/2$, $s=(n,j)$, $N=n/s$ and $h=j/s$. For an integer $v>0$ remove its full 2-part, and also remove a factor 3 exactly when $v_3(v)=1$; denote the result by $E(v)$. For $0\le r\le2$, every odd $p^k\Vert n-r$ retained by $E$ divides the numerator of $\binom n3$ with sufficient multiplicity that $p\mid\binom n3$. By Lucas's theorem, badness implies $j\bmod p^k\in[0,r]$: the bottom $k$ digits of $n$ represent $r<p$. In particular $E(n)\mid j$, so $N$ has the form $2^r$ or $3\cdot2^r$.
+
+\begin{lemma}\label{mord}
+The numbers
+\[
+ m=3h(N-h)/L,\quad w_0=m(N-2h)/T,\quad
+ Z=m^2(s^2m-3)/T^2
+\]
+are positive integers. They satisfy
+\begin{align}
+ 4m^3&=3w_0^2+ZN^2,\label{eq:m}\\
+ 3w_0^2 s^2/4+ZNs&=Z+3m^2.\label{eq:s}
+\end{align}
+Moreover $m\le n/s^2$, $w_0\le2m/s$, $Z\ll n/s^4$, and
+$0<m-(ZN^2/4)^{1/3}\le3/s^2$.
+\end{lemma}
+\begin{proof}
+The labels at $L$ give $L\mid3jc$ and $(s,L)=1$, so $m$ is integral. For $p^k\Vert T$, $p$ is odd and coprime to $sL$. At an active power the labels $0,2$ give $p^k\mid m$, since $n\equiv2$; label $1$ gives $p^k\mid N-2h$ and $p^{2k}\mid(j-1)(c-1)$. Use $s^2m-3=3(j-1)(c-1)/L$. At the inactive power $3^1\Vert T$ the numerator of $m$ supplies a factor 3. This proves both remaining integrality assertions. Positivity follows from $j<c$ and $j,c>1$. For the first identity, after multiplication by $T^2/m^2$ the required equality reduces to $m((sN-2)^2-s^2N^2)=-12h(N-h)$, which is its definition. Subtract $4m^3s^2$ from the expansion of $Z(sN-2)^2=4m^2(s^2m-3)$ and apply \eqref{eq:m} to obtain \eqref{eq:s}. Finally $jc\le n^2/4$, $n\ge8$, $n-2j\le S$ give the three size bounds. Factor the difference of cubes in \eqref{eq:m}; its quadratic factor is at least $m^2$.
+\end{proof}
+
+\section{An unconditional count}
+\begin{theorem}\label{count}For every $\eps>0$, $B_3(X)\ll_\eps X^{15/79+\eps}$.
+\end{theorem}
+\begin{proof}
+Work on $U\le n<2U$ and put $\theta=15/79$. There are $O(\log U)$ choices of $N$. For fixed $N$ and $s\le U^\theta$ there is just one row per $s$. In each row the active prime powers in $L$ give at most $2^{\omega(L)}$ choices of residue by CRT modulo $E(L)\ge L/3$, hence $O_\eps(U^\eps)$ columns. Here and below $C^{\omega(k)}\ll_{C,\eps} k^\eps$ for fixed $C$, by separating primes below $C^{1/\eps}$.
+
+For larger $s$ subdivide into intervals $D\le s<2D$ with $D\ge U^\theta$ (doubling from this threshold). Fix $N$ and a dyadic block $J\le Z<2J$. Write
+\[
+ Y=(N^2J/4)^{1/3},\quad f(z)=(N^2 z/4)^{1/3},\quad
+ \delta=3/D^2.
+\]
+By Lemma~\ref{mord}, $|m-f(Z)|\le\delta$, $N\asymp U/D$, $J\ll U/D^4$, $Y\ll U/D^2$. A fixed $Z$ allows $O(1)$ integers $m$; \eqref{eq:m} determines positive $w_0$, \eqref{eq:s} determines positive $s$ uniquely, and $w_0=m(N-2h)/T$ recovers $h$.
+
+Divide the $Z$-block into $O(1/\lambda)$ intervals of length at most $J\lambda$, $\lambda=U^{-\theta-\eta}$, $\eta>0$. Use the columns
+\[
+ 1,Z,Z^2,Z^3,Z^4,m,Zm,Z^2m .
+\]
+Every eight-row minor has absolute value at most
+\begin{equation}
+ O\left(J^{13}Y^3\sum_{l=0}^3(\delta/Y)^l\lambda^{d_l}\right),
+ \qquad(d_0,d_1,d_2,d_3)=(28,21,16,13).\label{det}
+\end{equation}
+Indeed normalize $z=Z/J$, $m/Y=z^{1/3}+e$ and extract the column scales. Expand in error rows. The $l$ error rows only occupy the last three columns; their minor costs $(\delta/Y)^l\lambda^{\binom l2}$. The complementary minor costs $\lambda^{\binom{8-l}2}$. For either estimate the normalized functions have uniformly bounded derivatives up to order seven on $[1,2]$: successive divided differences extract the Vandermonde factor and leave bounded entries. Repeated abscissas in each minor give zero there. This proves \eqref{det}. The four exponents of $U$ before the extra saving $-d_l\eta$ are $16-86\theta,15-79\theta,14-74\theta,13-71\theta$, all nonpositive. Integrality now forces rank at most seven for large $U$.
+
+Consequently every occupied interval has an equation $A(Z)+B(Z)m=0$ with integer coefficients of height $U^{O(1)}$, $\deg A\le4,\deg B\le2$, not both zero. Choose an independent minor and solve by cofactors; the same construction applies to rank less than seven. If $B=0$ only four abscissas occur. Remove common polynomial factors, counting their at most four roots separately. The reduced coefficients retain polynomial height: for a fixed-degree integer polynomial of polynomial height every root is polynomially bounded by the Cauchy bound, and an integral primitive factor has leading coefficient dividing the original one by Gauss's lemma. These bounds also apply after clearing contents.
+
+If $B$ is nonconstant, $B(Z)\mid A(Z)$ implies $B(Z)\mid \operatorname{Res}(A,B)$ by the integer resultant identity. The resultant is nonzero and of size $U^{O(1)}$. Each signed divisor gives at most two values of $Z$. The usual divisor bound gives $O_\eps(U^\eps)$ points (for $A=0$ the reduced relation forces $m=0$ away from discarded roots).
+
+It remains to count points on $m=P(Z)/q$, where $q>0$ and the coefficients of the integer polynomial $P$ have no common factor with $q$ collectively. If $\deg P\le3$, five distinct integral abscissas are impossible for large $U$. Their fourth divided difference of $f$ has size $\gg Y/J^4$ by the mean value formula, while that of the errors is at most $5\delta$, using the integral gaps. The polynomial contributes zero, and $J^4\delta/Y\ll U^3/D^{16}=o(1)$.
+
+If $\deg P=4$ and there are five distinct abscissas, the same divided difference bounds its leading coefficient divided by $q$ by $O(Y/J^4+\delta)$. Thus $q\gg (Y/J^4+\delta)^{-1}$. For each $p^k\Vert q$, the roots of $P$ modulo $p^k$ occupy at most four classes modulo $p^{\lceil k/4\rceil}$. Otherwise interpolate $P$ at five representatives: each denominator is a product of four differences of valuation strictly less than $k/4$ each, while each value of $P$ has valuation at least $k$. All coefficients would be multiples of $p$. CRT gives at most $4^{\omega(q)}$ classes modulo a modulus at least $q^{1/4}$. The interval has length $O(q^{1/4})$, since
+\[
+ (J\lambda)^4(Y/J^4+\delta)\ll
+ U^{1-6\theta}+U^{4-22\theta}=O(1).
+\]
+Again there are $O_\eps(U^\eps)$ points, including the cases of fewer than five abscissas. Summing over intervals, the logarithmically many choices of $N,D,J,U$, and choosing $\eta$ and the divisor-bound exponents sufficiently small proves the theorem.
+\end{proof}
+\section{Two primitive additive triples}
+For positive integers $A+B=C$ divide all terms by their gcd. Write $H$ for the resulting largest term and $R$ for the product of the distinct primes in the three resulting terms; the quality is $\log H/\log R$. In this section $a/b=jc/(LS)$ in lowest terms. We have $0<a<b$ since $n^2/4<LS$ for $n\ge8$. Define
+\[
+ P=b^2s/a,\qquad Q=sa.
+\]
+Thus $P\ge Q$. The letter $P$ here is independent of the polynomial in the preceding proof.
+\begin{proposition}\label{two}
+Each bad cubic pair gives two positive primitive triples with
+\begin{align}
+ H_1/R_1&\ge P/3888,& H_1&\le108n^3/(P^{3/2}Q^{1/2}),\label{bounds1}\\
+ H_2/R_2&\ge \sqrt n\,s/(1728Q),& H_2&\le3n^2(PQ)^{1/2}/s^2.\label{bounds2}
+\end{align}
+\end{proposition}
+\begin{proof}
+For \eqref{eq:m} set $g=(4m^3,3w_0^2)$ and $g_0=(m,w_0)$. If $2\mid N$, $h,N-h,L$ are odd, so $m$ is odd. The 3-part of $N$ divides 3. Hence $(g,N^2)\le36$, and $g\mid ZN^2$ implies $(Z,g)\ge g/36$. Outside 2 and 3 each prime in the reduced triple divides $mw_0$ or $Z/(Z,g)$: any prime removed from the latter by $g$ divides $4m^3$. Consequently
+\[
+ R_1\le 216m w_0 Z/(g_0 g).
+\]
+The identities $bs^2m=3aS$ and $bs^2w_0=6a(N-2h)$ imply $g_0\ge a/(a,s^2)\ge a/s^2$. Also $Z/m\le4s^2 m^2/S^2=36a^2/(b^2s^2)$. Using $w_0\le2m/s$ gives $H_1/R_1\ge m s g_0/(108Z)\ge b^2s/(3888a)$. Since $g_0^2\mid g$, $H_1\le4(3aS/(bs^2))^3/(a/s^2)^2$, as required.
+
+For the second triple, interchange $j,c$ if necessary so that $G=(j,L)\ge(c,L)$. Both corresponding gcds are coprime because $j+c\equiv1\pmod L$. Their product contains $E(L)$: each active power in $L$ divides $j$ or $c$. Thus $v=L/G\le\sqrt{3L}$ (indeed $G^2\ge L/3$). Put $u=j/G$, $w=v-u=(c-1)/G$, and
+\[
+ C=av^2-buw,\qquad F=2bw-av.
+\]
+Substitution of $a/b=jc/(LS)$ and $j=Gu$ gives $Cn=bu^2+2av^2$; in particular $C>0$. Also $av/b=uc/S$, so $F>0$ since $2(c-1)S>jc$. Expanding both sides and using $Cn=bu^2+2av^2$ gives
+\begin{equation}
+ C^2+av^3 F=bCnw^2.\label{eq:second}
+\end{equation}
+Set $k=(C,bnw^2)$. The common divisor is exactly $Ck$. Further, $s\mid u$ since $(s,L)=1$, and $s\mid a$ since $s^2\mid jc$ and $(s^2,LS)\mid2$ (if $s$ is odd the latter gcd is 1). Hence $s\mid C$ and $s\mid k$. It follows that $H_2=bnw^2/k\le3bn^2/s$.
+
+Two prime-support details control the radical. First, $\rad(bnw)\le6sw$. Indeed $N$ is supported on 2 and 3. Any $p>3$ dividing $b$ divides $S$, since every $p$-power in $L$ is absorbed by $jc$. At $S$ either $j$ or $c$ is zero modulo the full power, absorbing it, or both are $1$ modulo that power. In the latter case $p\mid w$ since $G\mid L$. Second, $t_0=(Ck,v^3)\le9$. Since $(v,uw)=1$, a prime dividing both $C$ and $v$ must divide $b$. In $L$ only $3^1\Vert L$ can supply a denominator prime, and then $3\Vert b$ if $3\mid b$. If also $3\mid v$, the definition of $C$ gives $3\Vert C$. These observations prove the bound for $t_0$.
+
+In the primitive triple the first term is $C/k$, the middle term $av^3F/(Ck)$, and the last term $bnw^2/k$. Since $Ck/t_0\mid aF$, the radical of the middle term is at most $v aF t_0/(Ck)$. Thus
+\[
+ R_2\le (C/k)\frac{9vaF}{Ck}\,6sw
+       =54vaswF/k^2.
+\]
+Using $F\le2bw$, $k\ge s$ and $v\le\sqrt{3n}$ yields $H_2/R_2\ge\sqrt n/(108\sqrt3\,a)$, which implies \eqref{bounds2}. This accounts for primes lost or retained in both primitive reductions.
+\end{proof}
+
+\begin{theorem}\label{abc}
+Suppose $H\le K R^{10/9}$ for every primitive positive additive triple. Every bad cubic pair satisfies
+\[
+                  n s^{48}<2^{900}K^{69}.
+\]
+In particular ordinary rational $abc$ implies finiteness at $i=3$. Under the separate explicit statement of Alp\"oge \cite{alp}, one may take $K=2^{2^{2^{186}}}$.
+\end{theorem}
+\begin{proof}
+Suppose both triples satisfy $H_i/R_i\le M H_i^d$, $0<d\le1/8$. By Proposition~\ref{two},
+\begin{align*}
+ P^{1+3d/2}Q^{d/2}&\le3888\,108^d M n^{3d},\\
+ n^{1/2-2d}s^{1+2d}&\le1728\,3^d M P^{d/2}Q^{1+d/2}.
+\end{align*}
+Set $\lambda=(1+d)/(1+2d)$ and $\gamma=1/2-2d-3d\lambda$. Since $P\ge Q$ and $\lambda(1+3d/2)\ge d/2$, the last product in the second line is bounded by the $\lambda$-th power of the left side of the first line (total exponents agree). Therefore
+\begin{equation}
+ n^\gamma s^{1+2d}\le1728\,3^d(3888\,108^d)^\lambda M^{1+\lambda}.\label{eliminate}
+\end{equation}
+Use $d=1/10$, $M=K^{9/10}$, $\lambda=11/12$, $\gamma=1/40$. The integer comparison
+$1728^{120}3^{12}3888^{110}108^{11}<2^{2700}$ shows that raising \eqref{eliminate} to power 40 gives the stated bound. Ordinary $abc$ supplies existence of $K$ at exponent $10/9$. The explicit statement specializes at parameter $8$ to this exponent and $12\cdot8+90=186$. The public Lean statement ends with a proof placeholder. Our numerical specialization assumes its truth; the verification scripts certify only the elementary arithmetic in this specialization.
+\end{proof}
+
+\begin{proposition}
+For every $q<1+(\sqrt{30}-3)/21$, every sufficiently large bad cubic pair produces a primitive triple of quality greater than $q$. The threshold in this assertion is effective for fixed rational $1<q$ below the displayed value.
+\end{proposition}
+\begin{proof}
+Set $M=1$ in \eqref{eliminate}. Its exponent $\gamma$ is positive for $0<d<(\sqrt{30}-4)/14=d_*$. If both qualities are at most $1/(1-d)$, both required hypotheses hold. Thus $n$ is bounded by the explicit constant in \eqref{eliminate} raised to $1/\gamma$. Now $1/(1-d_*)=1+(\sqrt{30}-3)/21$. Choosing a rational $d$ with $q\le1/(1-d)<1/(1-d_*)$ proves the claim, including smaller $q$.
+\end{proof}
+
+\section{Certified finite exclusion}
+\begin{theorem}\label{comp}
+There is no bad triple at $i=3$ with $n\le2^{64}$, or at $i\in\{4,5\}$ with $n\le2^{1024}$.
+\end{theorem}
+\begin{proof}
+For $i=3$, enumerate \eqref{reduction}, including its upper endpoint $n=2^{64}$. Start with $j=0\bmod E(n)$. For each $p^k\Vert E(n-1)$ lift every remaining residue to $0$ and $1\bmod p^k$. All moduli are pairwise coprime. A least nonnegative representative with $2j\ge n$ cannot have an admissible lift. After the last lift test every column in the surviving classes against $E(n-2)\mid j(j-1)(j-2)$. These tests are necessary by Section 2. The certificate verifies primality and the full factorizations of all 142,897 distinct requested $E(n-1)$; the keys are checked for exact equality with the regenerated set. There are 2,184 rows through $10^{12}$, 19,961 above $10^{19}$, and zero surviving columns in the full range. The verifier uses the first twelve prime bases in strong probable-prime tests below $2^{64}$, within the proven deterministic range \cite{sw}.
+
+For $i=4,5$ put $M_r=(n-r)_{>3}$, the factor supported on primes greater than 3, $0\le r<i$, and $V=\prod M_r$. The factors are pairwise coprime. At $i=4$ each power in $V$ is active; at $i=5$ discard the single factor 5 if it occurs exactly once. At each active $p^k\Vert n-r$ Lucas forces $j\equiv x\pmod {p^k}$ for $0\le x\le r$, and $c\equiv r-x$. A polynomial vanishing to order $d$ at every integer point $(x,y)$ with $x+y<i$, $x,y\ge0$, is divisible upon evaluation at $(j,c)$ by the $d$-th power of the product of the active powers (integer translated coefficients). This is the residue-triangle method of \cite{vdr}.
+
+At $i=4$ use
+\[
+ (jc)^3((j-1)(c-1))^2(n-2)^2(n-3)^3(LS-jc).
+\]
+The conic in its last factor has equation $x^2+xy+y^2-3x-3y+2=0$ at a triangle point. In row order $r=0,1,2,3$, the lower bounds for vanishing orders obtained by adding the displayed line multiplicities and one at each conic zero are respectively $(6)$, $(6,6)$, $(6,6,6)$, $(6,6,6,6)$ or larger. The value is positive. The inequalities $jc\le n^2/4$, $(j-1)(c-1)\le S^2/4$, $LS-jc<n^2$ imply
+\begin{equation}1024 V^6<n^8 S^6(n-3)^3.\label{four}\end{equation}
+At $i=5$ use
+\[
+ \prod_{h=0}^2((j-h)(c-h))^{3-h}(n-2)(n-3)^2(n-4)^3.
+\]
+At $(x,r-x)$ its order is at least $(3-x)_++(3-r+x)_++(r-1)_+\ge5$ for $0\le r\le4$, where $z_+=\max(0,z)$. The active product is at least $V/5$. Positivity and $(j-h)(c-h)\le n^2/4$ give
+\begin{equation}4096(V/5)^5<n^{18}.\label{five}\end{equation}
+
+Let $U,W$ be the largest powers of 2 and 3 in the block of $i$ consecutive integers. The product of the other 2-parts is at most 2 for $i=4$ and 8 for $i=5$ (inspect offsets modulo 4 and 8). The other 3-parts contribute at most 3 in both cases. Thus $V\ge\prod(n-r)/(6UW)$ or $\prod(n-r)/(24UW)$ respectively. From \eqref{four}, $n^7<(2UW)^6$ for $n\ge100$: after cancellation it suffices that $2^6 1024(99/100)^6(97/100)^3>6^6$. From \eqref{five}, $n^7<(27UW)^5$ for $n\ge4096$, since $120/[4096^{1/5}(1-4/4096)^5]<27$. Each coarse test implies $n<UW$ in its stated range (use $100>2^6$ and $4096>27^{5/2}$). In particular the maxima occur at distinct offsets.
+
+For each power pair and ordered offsets $r,t$, CRT determines $n\equiv r\pmod U$, $n\equiv t\pmod W$. Enumerating the least solution up to $UW$ suffices, followed by the exact coarse inequality and \eqref{four} or \eqref{five}. The code allows redundant choices of nonmaximal powers, which can only enlarge the row list. In its gap implementation the base is the larger of the two multiples and the row is that base plus one of the admissible offsets; if a base-zero representative were lifted by $UW$ then $n\ge UW$, already excluded. Reverse-modulus enumeration reproduces the same sets. The verifier intersects all active prime-power labels by CRT at the remaining rows. Small rows use direct binomial gcds ($i=4$) or the same complete label test ($i=5$).
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$i$&First row of coarse sieve&Coarse rows&After polynomial test&Surviving columns\\\midrule
+4&100&333&197&0\\
+5&4096&233&90&0\\\bottomrule
+\end{tabular}
+\end{center}
+All 2,293 stored factorizations and all 831 odd-prime witness maps in this computation are checked recursively. For every $q\mid p-1$ a witness satisfies $w^{p-1}\equiv1\pmod p$ and $(w^{(p-1)/q}-1,p)=1$. Modulo every prime divisor of $p$ this forces the whole $q$-part of $p-1$ in the order of $w$; hence each such divisor is $1\bmod(p-1)$ and is at least $p$. The recursion bottoms out at 2. The code and exact run output accompanying the paper complete the finite computations.
+\end{proof}
+
+\section{Outstanding questions and review status}
+The explicit upper bound of Theorem~\ref{abc} leaves an enormous interval above the certified lower cutoff. The quality criterion supplies neither an enumeration of the relevant primitive triples nor an economical search to that height. An unconditional restriction on the two radicals simultaneously, or a proof that the remaining high-digit Lucas conditions are incompatible, would address this gap. At indices four and five our numerical bounds are lower cutoffs for a possible exception. The coefficient of the ordinary $abc$ inequality is not thereby made computable.
+
+The software was rerun on the distributed data. No independent human proof audit, peer review or proof-assistant verification of the theorems is documented. The disposition of earlier draft claims are distributed with the source.
+\begin{thebibliography}{99}
+\bibitem{es} P. Erd\H{o}s and G. Szekeres, Some number theoretic problems on binomial coefficients, \emph{Austral. Math. Soc. Gaz.} 5 (1978), 97--99.
+\bibitem{bloom} T. Bloom (ed.), \href{https://www.erdosproblems.com/699}{Erd\H{o}s Problem 699}, problem statement and linked proof claims, consulted December 2026.
+\bibitem{berg} G. M. Bergman, On common divisors of multinomial coefficients, \emph{Bull. Austral. Math. Soc.} (2011), \href{https://doi.org/10.1017/S0004972710001723}{doi:10.1017/S0004972710001723}.
+\bibitem{vdr} W. van Doorn and S. Rocca, \emph{Partial Progress on Erd\H{o}s Problem \#699} and \emph{Binomial coefficients sharing a large prime divisor}, unpublished manuscripts (2026); \href{https://erdosproblems.ai/wiki/research/leads/binomial_common_prime_indices}{manuscript catalogue and provenance}.
+\bibitem{cutoff} Plasma AI, \href{https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/cutoff_and_cubic}{Erd\H{o}s 699: cutoff 35 and the cubic case}, Sections 5--7, 2026.
+\bibitem{plasma} Plasma AI, \href{https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims/2026_10_19_plasma_ai}{A common prime at index seven and at every index from nine}, October 2026.
+\bibitem{atlas} \href{https://github.com/techno-optimist/erdos-frontier-atlas}{Erd\H{o}s Frontier Atlas}, public GitHub computational record, entry 699.
+\bibitem{formal} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/699.lean}{Formal Conjectures: Erd\H{o}s Problem 699}, Lean declarations.
+\bibitem{alp} L. Alp\"oge, \href{https://alpo.ge/statements_only.tar.gz}{Released theorem statements}, file \texttt{AbcInequalityRationals.lean}, December 2026. See also \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}{the Waterloo statement index}, rational $abc$ entry.
+\bibitem{sw} J. Sorenson and J. Webster, Strong pseudoprimes to twelve prime bases, \emph{Math. Comp.} 86 (2017), 985--1003, \href{https://arxiv.org/abs/1509.00864}{arXiv:1509.00864}.
+\end{thebibliography}
+\end{document}

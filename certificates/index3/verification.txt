@@ -1,0 +1,1 @@
+142897 rows; 142897 complete factorizations; no surviving low-label point.

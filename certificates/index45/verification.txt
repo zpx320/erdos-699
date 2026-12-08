@@ -1,0 +1,17 @@
+README.md: OK
+verify_699_i4.py: OK
+verify_699_i5.py: OK
+certificate.py: OK
+factors.json: OK
+audit.py: OK
+small_cofactor.py: OK
+check_curve_table.py: OK
+CRT rows: 333 largest: 2140238318123876355
+After polynomial bound: 197 low-label points: []
+CRT rows: 233 polynomial survivors: 90
+Low-label points: [] bad: []
+reverse CRT comparison 4 333
+reverse CRT comparison 5 233
+Surviving bounded-cofactor residue classes: []
+Curves: 752 maximum positive ratio: 67867385039/3
+2293 factorizations; 831 certified odd primes
