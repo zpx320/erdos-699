@@ -1,9 +1,16 @@
 # Erdős 699
 
-## Papers
+## Second paper · Effective finiteness for the full Erdős–Szekeres conjecture
 
-1. [Quantitative Bounds and Finiteness Results for Erdős Problem #699](paper/main.pdf) gives a counting bound for index three and finite computational exclusions for indices three through five.
-2. [Explicit Effective Finiteness for Erdős Problem #699](erdos699-effective-finiteness/main.pdf) extends the analysis to all indices. Assuming a rational abc inequality at exponent 10/9 and the index reduction and rough-part estimates of van Doorn and Rocca, the paper bounds the row of every possible exception in terms of the abc constant. Substituting Alpöge’s announced constant gives an explicit finite search range. Whether that range contains any exceptions remains open. [LaTeX source](erdos699-effective-finiteness/main.tex) · [Exact checks of constants and exponents](erdos699-effective-finiteness/verify_constants.py) · [Dependencies and review status](erdos699-effective-finiteness/REVIEW.md)
+**Under the stated hypotheses, the second paper proves effective finiteness for every admissible pair of indices in Erdős Problem #699.** A counterexample would be a row $n$ and indices $1 \le i < j \le n/2$ for which the two binomial coefficients share no prime divisor $p \ge i$. Assuming the rational $abc$ inequality with exponent $10/9$ and constant $K \ge 1$, and using the index reduction and rough-part estimates of van Doorn and Rocca, every such counterexample satisfies
+
+$$
+n < \max\bigl\{2^{900}K^{69},\;2^{400000}K^{21}\bigr\}.
+$$
+
+The first term comes from the earlier paper’s index-three bound. The second paper proves the second bound for indices $4$ through $1475$. The cited index reduction excludes all other indices. Together these results reduce the entire conjecture to a finite search once $K$ is specified. Substituting Alpöge’s announced explicit constant gives $n < 2^{900+69\cdot 2^{2^{186}}}$. Whether any exception occurs below that bound remains open.
+
+[Read the second paper (PDF)](erdos699-effective-finiteness/main.pdf) · [LaTeX source](erdos699-effective-finiteness/main.tex) · [Constant checks](erdos699-effective-finiteness/verify_constants.py) · [Dependencies and review status](erdos699-effective-finiteness/REVIEW.md)
 
 ## First paper and computational certificates
 
