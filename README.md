@@ -1,5 +1,12 @@
 # Erdős 699
 
+## Papers
+
+1. [Quantitative Bounds and Finiteness Results for Erdős Problem #699](paper/main.pdf) gives a counting bound for index three and finite computational exclusions for indices three through five.
+2. [Explicit Effective Finiteness for Erdős Problem #699](erdos699-effective-finiteness/main.pdf) extends the analysis to all indices. Assuming a rational abc inequality at exponent 10/9 and the index reduction and rough-part estimates of van Doorn and Rocca, the paper bounds the row of every possible exception in terms of the abc constant. Substituting Alpöge’s announced constant gives an explicit finite search range. Whether that range contains any exceptions remains open. [LaTeX source](erdos699-effective-finiteness/main.tex) · [Exact checks of constants and exponents](erdos699-effective-finiteness/verify_constants.py) · [Dependencies and review status](erdos699-effective-finiteness/REVIEW.md)
+
+## First paper and computational certificates
+
 **Quantitative Bounds and Finiteness Results for Erdős Problem #699**  
 Research preprint and offline certificates · v0.1 · 8 December 2026
 

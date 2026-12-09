@@ -1,0 +1,8 @@
+# Review checklist
+
+- New proof for i >= 4: select the two largest small-prime powers; check the uniform exponent, the distinct-position argument, primitive normalization, radical bound and explicit constants. The elementary constants have been checked exactly by the accompanying script. An independent mathematical proof audit has not been performed.
+- Cubic proof: reproduced from the project's earlier research, with an elementary row reduction and explicit radical estimates. Independently audit all local prime-power labels, including the inactive factor 3, parity, denominator and common-divisor bounds, and the positivity of both additive triples. No computational cutoff is used.
+- External index bound: verify Theorem 1.2 and Theorem 5.6 of van Doorn and Rocca's 25 July 2026 manuscript (including any prime-gap data and certificates). Propositions 4.2 and 4.3 supply the rough-part estimates. The statement references were located; the uniform-tail proof and its computations have not been independently rerun.
+- Explicit rational abc: preserve the exact statement of `AbcInequalityRationals.lean` and source provenance if obtainable; use the r=8 statement. Do not describe the statement archive as a checked proof.
+- Priority: compare Plasma AI's earlier effectivity and cubic results, Price and van Doorn--Rocca, and the October/December aiXiv entries. No first-result claim is made. Exclude the author's own `zpx320/erdos-699` repository from external competitors.
+- Before journal submission: independent proof audit and complete bibliography check. The preprint is not peer reviewed. No search over the full finite range has been performed.

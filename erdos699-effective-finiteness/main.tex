@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Explicit Effective Finiteness for Erdos Problem 699},pdfauthor={Erdos 699 research project},pdfsubject={Conditional number theory research note}}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\vp}{v_p}
+\newcommand{\g}{\gcd}
+\DeclareMathOperator{\ord}{ord}
+\allowdisplaybreaks[2]
+\title{Explicit Effective Finiteness for Erd\H{o}s Problem \#699\\\large A conditional consequence of rational $abc$}
+\author{Erd\H{o}s 699 research project}
+\date{Research note, draft 0.1 --- 9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the original Erd\H{o}s--Szekeres question of a common prime divisor at least $i$ of $\binom ni$ and $\binom nj$, where $1\le i<j\le n/2$. Assume that $H\le K R^{10/9}$ holds for every primitive positive additive triple of height $H$ and radical $R$. Using the index reduction and rough-part estimates of van Doorn and Rocca, we show that every exceptional triple with $i\ge4$ satisfies $n<2^{400000}K^{21}$ (for $K\ge1$). The argument selects the largest two prime powers supported on primes below $i$ and applies $abc$ to two nearby integers. Combining this with the cubic bound from our earlier note yields a uniform effective upper bound for the entire problem. Under Alp\"oge's announced explicit rational $abc$ inequality, every exception satisfies $n<2^{900+69\cdot 2^{2^{186}}}$. The numerical conclusion is conditional on the announced statement, not a complete exclusion of exceptions.
+\end{abstract}
+
+\section{Statement and dependencies}
+Erd\H{o}s and Szekeres \cite{es,bloom} ask whether, for each admissible triple of positive integers $(n,i,j)$ with $1\le i<j\le n/2$, there is a prime $p\ge i$ dividing both binomial coefficients $\binom ni$ and $\binom nj$. Call an admissible triple \emph{bad} if there is no such prime. The threshold is non-strict, including $p=i$ when $i$ is prime.
+
+For a positive integer $m$, write $\rad(m)=\prod_{p\mid m}p$. A primitive positive additive triple is $x+y=z$ with $x,y>0$ and $\g(x,y)=1$; its height is $z$ and its radical is $\rad(xyz)$. Our only deep additional hypothesis is the following single-exponent inequality:
+\begin{equation}
+ z\le K\rad(xyz)^{10/9}\quad (K\ge1). \tag{A}\label{abc}
+\end{equation}
+In particular, the usual qualitative rational $abc$ conjecture implies the existence of a constant $K$ in (A). A computable choice of $K$ gives effective finiteness in the computational sense. We do not infer such a choice from qualitative $abc$ alone.
+
+\begin{theorem}\label{main}
+Assume (A) and the index reduction and rough-part estimates of van Doorn and Rocca \cite{vdr}. Then every bad triple satisfies
+\begin{equation}\label{bound}
+ n<\max\{2^{900}K^{69},\ 2^{400000}K^{21}\}.
+\end{equation}
+For $i=3$ the first bound holds with $n$ replaced by $n\g(n,j)^{48}$, by the cubic argument in \cite{prior}, reproduced in Section 3. For $i\ge4$ the second bound holds.
+\end{theorem}
+\begin{corollary}\label{explicit}
+Assume, in addition to the cited index reduction and rough-part estimates, the announced rational $abc$ statement of Alp\"oge \cite{alp,waterloo}. Every bad triple satisfies
+\[
+ n<2^{900+69\cdot2^{2^{186}}}.
+\]
+Consequently, the original problem is reduced to an explicitly specified finite search, although the bound is far beyond a feasible exhaustive computation.
+\end{corollary}
+
+The principal addition to \cite{prior} is the argument for all $i\ge4$ in Section 2. For transparency, Section 3 restates the cubic proof with its elementary constant calculation. The global index bound is an external input: Theorem 1.2 of \cite{vdr} excludes $i=1,2$ and $i\ge1476$, using in particular its uniform-tail Theorem 5.6. We use this result as stated and have not rerun its prime-gap computations. No newer large-index exclusion or computational cutoff is required for our argument.
+
+\section{A uniform prime-pair bound for $i\ge4$}
+We use Propositions 4.2 and 4.3 of \cite{vdr}. Let
+\[
+ V_i(n)=\prod_{p\ge i}p^{\vp(\binom ni)},\qquad
+ S_i=\{p:p\text{ prime},\ p<i\},\qquad h_i=|S_i|.
+\]
+If $(n,i,j)$ is bad and $i\ge4$, their estimates give
+\begin{equation}\label{rough}
+ V_i(n)<n^{\rho_i},\qquad
+ \rho_4=\frac{17}{6},\qquad
+ \rho_i=\frac{3k(k+1)}{2(3k-i+1)}\ (i\ge5),\quad
+ k=\left\lfloor\frac{2i}{3}\right\rfloor.
+\end{equation}
+These estimates come from high-multiplicity vanishing at the residue triangle. We use exactly these exponents, not a conjectural stronger estimate.
+
+\begin{lemma}[Extraction of two prime powers]\label{pair}
+If $(n,i,j)$ is bad with $i\ge4$, there are distinct primes $p,q<i$ and nonnegative integers $\alpha,\beta$ such that $p^\alpha$ and $q^\beta$ divide (not necessarily distinct) members of $n,n-1,\ldots,n-i+1$, and
+\[
+ p^\alpha q^\beta>\frac{n^{8/7}}{i^{2i/h_i}}.
+\]
+\end{lemma}
+\begin{proof}
+For each $p<i$, let $m_p=\max_{0\le r<i}\vp(n-r)$ and put $T=\prod_{p<i}p^{m_p}$. Legendre's formula for $\vp(\binom ni)$ is a sum over $a\ge1$ of
+\[
+ \left\lfloor\frac{n}{p^a}\right\rfloor-
+ \left\lfloor\frac{n-i}{p^a}\right\rfloor-
+ \left\lfloor\frac{i}{p^a}\right\rfloor.
+\]
+Each summand is 0 or 1. A summand of 1 implies the existence of a multiple of $p^a$ among the $i$ consecutive integers ending at $n$. Hence $a\le m_p$, and $\vp(\binom ni)\le m_p$. Thus, using \eqref{rough} and the elementary product bound $\binom ni\ge(n/i)^i$,
+\begin{equation}\label{T}
+ T\ge\binom ni/V_i(n)>i^{-i} n^{i-\rho_i}.
+\end{equation}
+There are $h_i\ge2$ factors in $T$ (including factors equal to 1). The product $UW$ of the largest two is at least $T^{2/h_i}$, by averaging their logarithms. Therefore it remains to check $2(i-\rho_i)/h_i\ge8/7$.
+
+For $i=4,5,6$, the three ratios are $7/6,7/5,8/7$. For $i\ge7$, substituting $i=3r,3r+1,3r+2$ in \eqref{rough} gives $i-\rho_i$ respectively as
+\[
+ r-\frac{r}{3r+1},\qquad r,\qquad r+\frac{r+1}{3r+2}.
+\]
+In each case this is at least $(i-1)/3$. Since all primes other than 2 are odd, $h_i\le i/2$. We get
+\[
+ \frac{2(i-\rho_i)}{h_i}\ge\frac{4(i-1)}{3i}\ge\frac87.
+\]
+This proves the assertion and requires no enumeration of the possible indices.
+\end{proof}
+
+\begin{lemma}[Effective bound above index three]\label{high}
+Assume (A). Every bad triple with $4\le i\le1475$ satisfies $n<2^{400000}K^{21}$.
+\end{lemma}
+\begin{proof}
+Take $M=1475$ and $C=M^M$. By Lemma~\ref{pair} and $h_i\ge2$, there are coprime prime powers $U=p^\alpha,W=q^\beta$ with
+\begin{equation}\label{UW}
+ UW>n^{8/7}/C.
+\end{equation}
+The case $n\le C^7$ is already below the asserted bound, so assume $n>C^7$. In particular $UW>n$. Choose positions $r,t\in\{0,\ldots,i-1\}$ attaining these powers and write $n-r=Uu$, $n-t=Wv$ with $u,v$ positive integers. They cannot be the same position, since their coprime product would then divide an integer at most $n$. Relabel if needed so that $r<t$. Set $d=t-r$ and $g=\g(n-r,n-t)$. We have $1\le d<M$, $g\mid d$, and
+\[
+ \frac{Wv}{g}+\frac{d}{g}=\frac{Uu}{g}.
+\]
+This is a primitive positive additive triple. Since admissibility implies $n\ge 2(i+1)$, its height $H$ and radical $R$ satisfy
+\begin{align*}
+ H&\ge\frac{n-i+1}{d}\ge\frac{n}{2M},\\
+ uv&=\frac{(n-r)(n-t)}{UW}<C n^{6/7},\\
+ R&\le\rad(UWuvd)\le pq\,uvd<M^3 C n^{6/7}.
+\end{align*}
+The radical inequality remains true if one of the powers is 1. Applying (A) yields
+\[
+ n^{1/21}<2M K(M^3C)^{10/9},\qquad
+ n<(2M)^{21}(M^3C)^{70/3}K^{21}.
+\]
+Now $M<2^{11}$, $2M<2^{12}$, $C<2^{16225}$, and $M^3C<2^{16258}$. Since $21\cdot12+70\cdot16258/3<400000$, the latter upper bound is less than $2^{400000}K^{21}$. Also $C^7<2^{113575}$, so the small-row case is covered.
+\end{proof}
+
+\section{The cubic input, with explicit constants}
+For completeness, we present the cubic height argument of our earlier preprint \cite{prior}. Only the elementary cubic row reduction of \cite{cutoff}, proved below, is needed; neither the stronger sparse-row bound nor any cubic search certificate enters the proof.
+
+\begin{lemma}[Elementary cubic reduction, cf. \cite{cutoff}]\label{row}
+Every bad cubic pair satisfies $4\mid n$ and $4\le j<n/2$.
+\end{lemma}
+\begin{proof}
+For $p^k\parallel n-r$ with $p$ odd and $0\le r\le2$, Lucas's theorem forces $j\bmod p^k\in\{0,\ldots,r\}$ unless $p=3$ and $k=1$. These are precisely the inactive odd powers. Admissibility gives $n\ge8$. For even $n$, some odd prime $p$ of $n-1$ is active (otherwise $n-1\in\{1,3\}$). At $j=n/2$ its residue is $(p+1)/2>1$, a contradiction.
+
+If $n$ is odd, the labels at $n$ force $j$ to be a multiple of $n$, except when $v_3(n)=1$, in which case $j=n/3$ is the only possible column. In that case an odd prime $p\ge5$ of $n-2$ exists, and its label forces $p\mid 3r-2$ for $r\in\{0,1,2\}$, impossible. If $n\equiv2\pmod4$, the labels at $n$ force the excluded central column, unless $v_3(n)=1$. In the latter case, after omitting the central column, $j=n/3$ or $n/6$. For $j=n/3$, a prime $p\ge5$ of $n-1$ would divide $3r-1$ with $r\in\{0,1\}$. For $j=n/6$, every prime power of $n-1$ would divide $6r-1\in\{-1,5\}$, whence $n-1\mid5$. Both are impossible. Thus $4\mid n$.
+\end{proof}
+
+Set $c=n-j$, $s=\g(n,j)$, $N=n/s$, $h=j/s$, $D=n-1$, $S=n-2$, and $T=S/2$. Write $a/b=jc/(DS)$ in lowest terms and put $P=b^2s/a$, $Q=sa$. We have $a<b$, hence $P\ge Q>0$. At each odd prime power $p^k\parallel n-r$ ($0\le r\le2$) with $p\mid\binom n3$, Lucas's theorem forces the least residue of $j$ modulo $p^k$ to be between 0 and $r$. The only inactive odd prime power is $3^1$, if it occurs. The same condition holds for $c$ by symmetry. In particular the odd part of $N$ is 1 or 3.
+
+\begin{lemma}[Two primitive triples]\label{two}
+A bad pair at $i=3$ gives two primitive positive additive triples, with respective heights and radicals $H_1,R_1$ and $H_2,R_2$, such that
+\begin{align}
+ H_1/R_1&\ge P/3888,& H_1&\le108 n^3/(P^{3/2}Q^{1/2}),\label{first}\\
+ H_2/R_2&\ge \sqrt n\,s/(1728Q),& H_2&\le3 n^2(PQ)^{1/2}/s^2.\label{second}
+\end{align}
+\end{lemma}
+\begin{proof}
+For the first triple put
+\[
+ m=3h(N-h)/D,\quad w_0=m(N-2h)/T,\quad Z=m^2(s^2m-3)/T^2.
+\]
+The labels at $D$ give $D\mid3jc$, so $m$ is integral because $\g(D,s)=1$. For an odd prime power dividing $T$, the endpoint labels $0,2$ give that power in $m$, whereas the middle label $1$ gives it in $N-2h$ and its square in $(j-1)(c-1)$. The identity $s^2m-3=3(j-1)(c-1)/D$ proves the required divisibility for $Z$. The inactive power $3^1\parallel T$ divides $m$ already. Thus all three parameters are positive integers. Direct substitution gives
+\begin{equation}\label{mord}
+ 3w_0^2+ZN^2=4m^3,
+\end{equation}
+with $m\le n/s^2$, $0<w_0\le2m/s$. In particular $N\ge\sqrt n$, so $N$ cannot be odd: its only possible odd values are 1 and 3, and $4\mid n$, $n\ge8$. Indeed $N=1$ is excluded by $N\ge\sqrt n$, while $N=3$ would imply $12\mid n$ and $N<\sqrt n$. It follows that $m$ is odd.
+
+Divide \eqref{mord} by $g=\g(4m^3,3w_0^2)$, and let $g_0=\g(m,w_0)$. We have $g_0^2\mid g$, $\g(g,N^2)\le36$, and hence $\g(g,Z)\ge g/36$. All primes in the primitive triple occur among 2, 3, the primes in $mw_0$, and the primes in $Z/\g(g,Z)$. Since $\rad(mw_0)\le mw_0/g_0$, this gives
+\[
+ R_1\le\frac{216mw_0Z}{g_0g},\qquad H_1=4m^3/g.
+\]
+The identities $bs^2m=3aS$ and $bs^2w_0=6a(N-2h)$ show that $g_0\ge a/s^2$. Also $Z/m\le4s^2m^2/S^2=36a^2/(b^2s^2)$. Consequently
+\[
+ \frac{H_1}{R_1}\ge\frac{m s g_0}{108Z}\ge\frac{P}{3888},\qquad
+ H_1\le\frac{4(3an/(bs^2))^3}{(a/s^2)^2}.
+\]
+The latter is the first height bound in \eqref{first}.
+
+For the second triple, orient the pair $(j,c)$ so that $G=\g(j,D)\ge\g(c,D)$ (the first triple has already been defined in the original orientation). The two gcds are coprime and their product is at least $D/3$ by the labels at $D$. Put
+\[
+ v=D/G,\quad u=j/G,\quad w=v-u=(c-1)/G,
+ \quad C_0=av^2-buw,\quad F=2bw-av.
+\]
+Then $v^2\le3D$, $\g(v,uw)=1$, and $C_0n=bu^2+2av^2>0$. Moreover $F>0$, since $av/b=uc/S$ and $2(c-1)S>jc$ for $j,c\ge4$, $n\ge8$. Expanding using the expression for $C_0n$ yields
+\begin{equation}\label{add2}
+ C_0^2+av^3F=bC_0nw^2.
+\end{equation}
+With $d_0=\g(C_0,bnw^2)$ the common divisor is $C_0d_0$. Because $s^2\mid jc$ and $\g(s^2,DS)\mid2$, we have $s\mid a$. Also $s\mid u$ and hence $s\mid C_0,d_0$. Thus $H_2=bnw^2/d_0\le3bn^2/s$.
+
+For the radical, note $\rad(bnw)\le6sw$: the primes of $N$ are 2 and 3, and any prime $p>3$ in the denominator $b$ comes from a middle label at $S$, so divides $w$. Further, $\g(C_0d_0,v^3)\le9$. Indeed any prime common to $C_0$ and $v$ divides $b$, since $\g(v,uw)=1$. A denominator prime in $D$ can only be the inactive 3 of valuation one. If this prime divides $v$ then $3\parallel C_0$, by its defining equation; $d_0\mid C_0$ gives the stated bound. Because $C_0d_0\mid av^3F$, these facts imply
+\[
+ R_2\le (C_0/d_0)\frac{9vaF}{C_0d_0}\,6sw
+     =\frac{54vaswF}{d_0^2}.
+\]
+Using $F<2bw$, $d_0\ge s$ and $v\le\sqrt{3n}$ gives $H_2/R_2\ge\sqrt n/(108\sqrt3\,a)$, which is stronger than the lower bound in \eqref{second}. Finally $\sqrt{PQ}=bs$ yields the desired second height bound.
+\end{proof}
+
+\begin{lemma}[Cubic bound]\label{cubic}
+Under (A) every bad cubic pair satisfies $ns^{48}<2^{900}K^{69}$.
+\end{lemma}
+\begin{proof}
+By (A), $H/R\le K^{9/10}H^{1/10}$. Applying this to \eqref{first} and \eqref{second} gives
+\begin{align*}
+ P^{23/20}Q^{1/20}&\le3888\,108^{1/10}K^{9/10} n^{3/10},\\
+ n^{3/10}s^{6/5}&\le1728\,3^{1/10}K^{9/10}P^{1/20}Q^{21/20}.
+\end{align*}
+Because $P\ge Q$, the product $P^{1/20}Q^{21/20}$ is at most $(P^{23/20}Q^{1/20})^{11/12}$ (the total exponents agree). Therefore
+\[
+ n^{1/40}s^{6/5}\le A K^{69/40},\qquad
+ A=1728\,3^{1/10}(3888\,108^{1/10})^{11/12}.
+\]
+Raising to the 40th power proves the result, since $A^{120}=2^{1182}3^{955}<2^{2700}$. For the last comparison, $955=56\cdot17+3$, $3^{17}<2^{27}$, and $3^3<2^5$, so $3^{955}<2^{1517}$.
+\end{proof}
+
+\section{Conclusion and status of the dependencies}
+The cited index reduction excludes $i=1,2$ and $i\ge1476$. Lemmas~\ref{high} and \ref{cubic} prove Theorem~\ref{main}. The announced rational inequality in \cite{alp,waterloo}, at parameter $r=8$, has exponent $1+1/(r+1)=10/9$ and constant $K_*=2^{2^{2^{12r+90}}}=2^{2^{2^{186}}}$. Since $2^{400000}K_*^{21}<2^{900}K_*^{69}$, Corollary~\ref{explicit} follows. The tower notation is literal; no claim is made that it can be expanded or used for a practical search.
+
+The earlier public record of Plasma AI \cite{plasmaguide,plasmaeff} contains a conditional cubic bound $n<10^{263}K^{69}$ and effective bounds for particular indices. Its effectivity note already selects the largest powers of 2 and 3 at index four and bounds their cofactors. Our cubic result therefore must not be presented as the first conditional finiteness result, and no priority is claimed for using maximal small-prime powers. The contribution isolated here is a uniform quantitative reduction at $i\ge4$, together with an explicit all-index consequence. A complete priority assessment remains to be made. The recent preprints indexed by aiXiv \cite{aixiv} include much larger finite exclusions and results for large indices, which are logically distinct from the bound proved here.
+
+The displayed deductions and constants have been checked algebraically in preparing the draft; the full proofs of \cite{vdr} and their computational dependencies have not been independently recertified here. The cubic argument and elementary constants are supplied in full; an external proof audit is still needed. The source of the announced numerical $abc$ inequality is a statement archive with proof placeholders, not an independently verified proof of $abc$. Accordingly the numerical result is conditional. The note neither establishes an unconditional result of this scope nor settles the original question. An independent mathematical audit and a more complete priority search are required before journal submission.
+
+\begin{thebibliography}{99}
+\bibitem{es} P. Erd\H{o}s and G. Szekeres, Some number theoretic problems on binomial coefficients, \emph{Austral. Math. Soc. Gaz.} 5 (1978), 97--99.
+\bibitem{bloom} T. Bloom (ed.), \href{https://www.erdosproblems.com/699}{Erd\H{o}s Problem 699}, problem statement and associated references.
+\bibitem{vdr} W. van Doorn and S. Rocca, \emph{Partial Progress on Erd\H{o}s Problem \#699}, unpublished manuscript, 25 July 2026, Theorems 1.2 and 5.6, Propositions 4.2 and 4.3. \href{https://www.overleaf.com/read/ywsndhgyrzsx}{Overleaf manuscript}; \href{https://erdosproblems.ai/wiki/library/factorials_binomials/van_doorn_rocca_2026_partial_progress_erdos_problem_699}{source catalogue and proof pointers}. The manuscript attributes its problem-specific arguments to earlier work of L. Price.
+\bibitem{cutoff} Plasma AI, \href{https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/cutoff_and_cubic}{Erd\H{o}s 699: cutoff 35 and the cubic case}, 2026, Sections 5--6.
+\bibitem{prior} Erd\H{o}s 699 research project (repository \texttt{zpx320/erdos-699}), \emph{Quantitative Bounds and Finiteness Results for Erd\H{o}s Problem \#699}, research preprint v0.1, 8 December 2026, Sections 2 and 4, \href{https://github.com/zpx320/erdos-699/blob/e423bb6220cda34ccb9b2b2793ec99bc176059ab/paper/main.tex}{pinned LaTeX source}.
+\bibitem{plasmaguide} Plasma AI, \href{https://erdosproblems.ai/wiki/research/erdos_699}{Erd\H{o}s 699: current results and remaining questions}, updated 19 October 2026; see the linked conditional cubic argument and earlier effectivity investigations.
+\bibitem{plasmaeff} Plasma AI, \href{https://erdosproblems.ai/wiki/research/erdos_699/archive/previous_bounds/effectivity}{Erd\H{o}s 699: how much of the finite exceptional set is effective?}, earlier research note, updated 22 September 2026.
+\bibitem{alp} L. Alp\"oge, \href{https://alpo.ge/statements_only.tar.gz}{Released theorem statements}, \texttt{AbcInequalityRationals.lean}, December 2026 (announced statement, proof not supplied in the archive).
+\bibitem{waterloo} \emph{Alp\"oge's 41 Lean files described}, draft 0.5, 7 December 2026, Section V.4, \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}{online statement transcription}.
+\bibitem{aixiv} aiXiv, \href{https://aixiv.online/problems/erdos-699}{Erd\H{o}s Problem 699 research index}, entries 7 October--3 December 2026, consulted 9 December 2026.
+\end{thebibliography}
+\end{document}
