@@ -2,11 +2,11 @@
 
 ## Second paper · Effective finiteness for the full Erdős–Szekeres conjecture
 
-**Under the stated hypotheses, the second paper proves effective finiteness for every admissible pair of indices in Erdős Problem #699.** A counterexample would be a row $n$ and indices $1 \le i < j \le n/2$ for which the two binomial coefficients share no prime divisor $p \ge i$. Assuming the rational $abc$ inequality with exponent $10/9$ and constant $K \ge 1$, and using the index reduction and rough-part estimates of van Doorn and Rocca, every such counterexample satisfies
+**Under the stated hypotheses, the second paper proves effective finiteness for every admissible pair of indices in Erdős Problem #699.** A counterexample would be a row $n$ and indices $1 \le i < j \le n/2$ for which the two binomial coefficients share no prime divisor $p \ge i$. Assuming the rational $abc$ inequality with exponent $10/9$ and constant $K \ge 1$, and using the algebraic estimates of van Doorn and Rocca, every such counterexample satisfies
 
-**n < max(2<sup>900</sup>K<sup>69</sup>, 2<sup>400000</sup>K<sup>21</sup>).**
+**n < max(2<sup>900</sup>K<sup>69</sup>, 2<sup>2<sup>113</sup></sup>K<sup>21</sup>, 2<sup>2<sup>2060</sup></sup>).**
 
-The first term comes from the earlier paper’s index-three bound. The second paper proves the second bound for indices $4$ through $1475$. The cited index reduction excludes all other indices. Together these results reduce the entire conjecture to a finite search once $K$ is specified. Substituting Alpöge’s announced explicit constant gives $n < 2^{900+69\cdot 2^{2^{186}}}$. Whether any exception occurs below that bound remains open.
+Draft 0.2 proves this bound without exhaustive prime-gap tables, numerical prime-counting estimates or numerical verification of zeta zeros. Appendix A gives the sharper earlier bound for general K using numerical inputs. The [previous paper and source package](https://github.com/zpx320/erdos-699/releases/tag/v0.2) remain available. Substituting Alpöge’s announced explicit constant gives $n < 2^{900+69\cdot 2^{2^{186}}}$. Whether any exception occurs below that bound remains open.
 
 [Read the second paper (PDF)](erdos699-effective-finiteness/main.pdf) · [LaTeX source](erdos699-effective-finiteness/main.tex) · [Constant checks](erdos699-effective-finiteness/verify_constants.py) · [Dependencies and review status](erdos699-effective-finiteness/REVIEW.md)
 

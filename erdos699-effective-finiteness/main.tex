@@ -18,11 +18,11 @@
 \allowdisplaybreaks[2]
 \title{Explicit Effective Finiteness for Erd\H{o}s Problem \#699\\\large A conditional consequence of rational $abc$}
 \author{zpx320}
-\date{Research note, draft 0.1 --- 9 December 2026}
+\date{Research note, draft 0.2 --- 10 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We consider the original Erd\H{o}s--Szekeres question of a common prime divisor at least $i$ of $\binom ni$ and $\binom nj$, where $1\le i<j\le n/2$. Assume that $H\le K R^{10/9}$ holds for every primitive positive additive triple of height $H$ and radical $R$. Using the index reduction and rough-part estimates of van Doorn and Rocca, we show that every exceptional triple with $i\ge4$ satisfies $n<2^{400000}K^{21}$ (for $K\ge1$). The argument selects the largest two prime powers supported on primes below $i$ and applies $abc$ to two nearby integers. Combining this with the cubic bound from our earlier note yields a uniform effective upper bound for the entire problem. Under Alp\"oge's announced explicit rational $abc$ inequality, every exception satisfies $n<2^{900+69\cdot 2^{2^{186}}}$. The numerical conclusion is conditional on the announced statement, not a complete exclusion of exceptions.
+We consider the original Erd\H{o}s--Szekeres question of a common prime divisor at least $i$ of $\binom ni$ and $\binom nj$, where $1\le i<j\le n/2$. Assume that $H\le K R^{10/9}$ holds for every primitive positive additive triple of height $H$ and radical $R$. Using the rough-part and orbit--discriminant estimates of van Doorn and Rocca, we prove a uniform upper bound for every exceptional triple. Two maximal small-prime powers control bounded index intervals. For growing indices an elementary prime-counting bound and a deliberately coarse, explicit analytic short-interval argument suffice; neither an exhaustive prime-gap table nor a numerical verification of zeta zeros is needed. Together with the cubic bound from our earlier note, this gives effective finiteness for the entire problem. Under Alp\"oge's announced explicit rational $abc$ inequality, every exception satisfies $n<2^{900+69\cdot 2^{2^{186}}}$. The numerical conclusion is conditional on the announced statement, not a complete exclusion of exceptions.
 \end{abstract}
 
 \section{Statement and dependencies}
@@ -35,23 +35,23 @@ For a positive integer $m$, write $\rad(m)=\prod_{p\mid m}p$. A primitive positi
 In particular, the usual qualitative rational $abc$ conjecture implies the existence of a constant $K$ in (A). A computable choice of $K$ gives effective finiteness in the computational sense. We do not infer such a choice from qualitative $abc$ alone.
 
 \begin{theorem}\label{main}
-Assume (A) and the index reduction and rough-part estimates of van Doorn and Rocca \cite{vdr}. Then every bad triple satisfies
+Assume (A), and use the rough-part, transfer and orbit--discriminant estimates of van Doorn and Rocca \cite{vdr}. Then every bad triple satisfies
 \begin{equation}\label{bound}
- n<\max\{2^{900}K^{69},\ 2^{400000}K^{21}\}.
+ n<\max\bigl\{2^{900}K^{69},\ 2^{2^{113}}K^{21},\ 2^{2^{2060}}\bigr\}.
 \end{equation}
-For $i=3$ the first bound holds with $n$ replaced by $n\g(n,j)^{48}$, by the cubic argument in \cite{prior}, reproduced in Section 3. For $i\ge4$ the second bound holds.
+For $i=3$ the first bound holds with $n$ replaced by $n\g(n,j)^{48}$, by the cubic argument in \cite{prior}, reproduced in Section 3. The other two bounds cover $4\le i<2^{100}$ and $i\ge2^{100}$, respectively. The prime-distribution argument in this proof uses no numerical zero-verification or prime-gap tables.
 \end{theorem}
 \begin{corollary}\label{explicit}
-Assume, in addition to the cited index reduction and rough-part estimates, the announced rational $abc$ statement of Alp\"oge \cite{alp,waterloo}. Every bad triple satisfies
+Under the inputs of Theorem~\ref{main} and the announced rational $abc$ statement of Alp\"oge \cite{alp,waterloo}, every bad triple satisfies
 \[
  n<2^{900+69\cdot2^{2^{186}}}.
 \]
 Consequently, the original problem is reduced to an explicitly specified finite search, although the bound is far beyond a feasible exhaustive computation.
 \end{corollary}
 
-The principal addition to \cite{prior} is the argument for all $i\ge4$ in Section 2. For transparency, Section 3 restates the cubic proof with its elementary constant calculation. The global index bound is an external input: Theorem 1.2 of \cite{vdr} excludes $i=1,2$ and $i\ge1476$, using in particular its uniform-tail Theorem 5.6. We use this result as stated and have not rerun its prime-gap computations. No newer large-index exclusion or computational cutoff is required for our argument.
+Sections 2 and 3 give the small-prime-power reduction and the cubic proof. Section 4 confines growing indices, and Section 5 completes the bound with a self-contained quantitative prime-interval argument based on classical zeta identities. We retain a shorter, numerically assisted route in Appendix~\ref{app:short}; it recovers the sharper coefficient of the previous draft for a general $K$. Neither route changes the final tower after the announced constant is substituted. The main argument does not use the large-index exclusion theorem (Theorem 5.6 of \cite{vdr}) or the numerical prime-distribution estimates in its proof.
 
-\section{A uniform prime-pair bound for $i\ge4$}
+\section{A uniform prime-pair bound for \texorpdfstring{$i\ge4$}{i >= 4}}
 We use Propositions 4.2 and 4.3 of \cite{vdr}. Let
 \[
  V_i(n)=\prod_{p\ge i}p^{\vp(\binom ni)},\qquad
@@ -96,15 +96,17 @@ In each case this is at least $(i-1)/3$. Since all primes other than 2 are odd, 
 This proves the assertion and requires no enumeration of the possible indices.
 \end{proof}
 
-\begin{lemma}[Effective bound above index three]\label{high}
-Assume (A). Every bad triple with $4\le i\le1475$ satisfies $n<2^{400000}K^{21}$.
+\begin{lemma}[Bound for a finite index interval]\label{highgeneric}
+Assume (A), let $M\ge4$ be an integer, and put $C=M^M$. Every bad triple with $4\le i\le M$ satisfies
+\begin{equation}\label{genericbound}
+ n<\max\{2C^7,\ (2M)^{21}(M^3C)^{70/3}K^{21}\}.
+\end{equation}
 \end{lemma}
-\begin{proof}
-Take $M=1475$ and $C=M^M$. By Lemma~\ref{pair} and $h_i\ge2$, there are coprime prime powers $U=p^\alpha,W=q^\beta$ with
+\begin{proof} By Lemma~\ref{pair} and $h_i\ge2$, there are coprime prime powers $U=p^\alpha,W=q^\beta$ with
 \begin{equation}\label{UW}
  UW>n^{8/7}/C.
 \end{equation}
-The case $n\le C^7$ is already below the asserted bound, so assume $n>C^7$. In particular $UW>n$. Choose positions $r,t\in\{0,\ldots,i-1\}$ attaining these powers and write $n-r=Uu$, $n-t=Wv$ with $u,v$ positive integers. They cannot be the same position, since their coprime product would then divide an integer at most $n$. Relabel if needed so that $r<t$. Set $d=t-r$ and $g=\g(n-r,n-t)$. We have $1\le d<M$, $g\mid d$, and
+The case $n\le C^7$ is covered by the first term of \eqref{genericbound}, so assume $n>C^7$. In particular $UW>n$. Choose positions $r,t\in\{0,\ldots,i-1\}$ attaining these powers and write $n-r=Uu$, $n-t=Wv$ with $u,v$ positive integers. They cannot be the same position, since their coprime product would then divide an integer at most $n$. Relabel if needed so that $r<t$. Set $d=t-r$ and $g=\g(n-r,n-t)$. We have $1\le d<M$, $g\mid d$, and
 \[
  \frac{Wv}{g}+\frac{d}{g}=\frac{Uu}{g}.
 \]
@@ -119,7 +121,14 @@ The radical inequality remains true if one of the powers is 1. Applying (A) yiel
  n^{1/21}<2M K(M^3C)^{10/9},\qquad
  n<(2M)^{21}(M^3C)^{70/3}K^{21}.
 \]
-Now $M<2^{11}$, $2M<2^{12}$, $C<2^{16225}$, and $M^3C<2^{16258}$. Since $21\cdot12+70\cdot16258/3<400000$, the latter upper bound is less than $2^{400000}K^{21}$. Also $C^7<2^{113575}$, so the small-row case is covered.
+This proves \eqref{genericbound}.
+\end{proof}
+
+\begin{corollary}\label{high}
+Under (A), a bad triple with $4\le i\le1475$ satisfies $n<2^{400000}K^{21}$.
+\end{corollary}
+\begin{proof}
+Set $M=1475$ in Lemma~\ref{highgeneric}. Then $M<2^{11}$, $2M<2^{12}$, $C<2^{16225}$, and $M^3C<2^{16258}$. Since $21\cdot12+70\cdot16258/3<400000$, the second term of \eqref{genericbound} is below the asserted bound. Also $2C^7<2^{113576}$, covering the first term.
 \end{proof}
 
 \section{The cubic input, with explicit constants}
@@ -158,7 +167,7 @@ Divide \eqref{mord} by $g=\g(4m^3,3w_0^2)$, and let $g_0=\g(m,w_0)$. We have $g_
 \[
  R_1\le\frac{216mw_0Z}{g_0g},\qquad H_1=4m^3/g.
 \]
-The identities $bs^2m=3aS$ and $bs^2w_0=6a(N-2h)$ show that $g_0\ge a/s^2$. Also $Z/m\le4s^2m^2/S^2=36a^2/(b^2s^2)$. Consequently
+The identities $bs^2m=3aS$ and $bs^2w_0=6a(N-2h)$ imply $a\mid s^2m$ and $a\mid s^2w_0$ because $(a,b)=1$. Thus $a/\g(a,s^2)\mid g_0$, and $g_0\ge a/s^2$. Also $Z/m\le4s^2m^2/S^2=36a^2/(b^2s^2)$. Consequently
 \[
  \frac{H_1}{R_1}\ge\frac{m s g_0}{108Z}\ge\frac{P}{3888},\qquad
  H_1\le\frac{4(3an/(bs^2))^3}{(a/s^2)^2}.
@@ -201,17 +210,186 @@ Because $P\ge Q$, the product $P^{1/20}Q^{21/20}$ is at most $(P^{23/20}Q^{1/20}
 Raising to the 40th power proves the result, since $A^{120}=2^{1182}3^{955}<2^{2700}$. For the last comparison, $955=56\cdot17+3$, $3^{17}<2^{27}$, and $3^3<2^5$, so $3^{955}<2^{1517}$.
 \end{proof}
 
+\section{A coarse confinement for growing indices}\label{sec:confine}
+\begin{lemma}[Terminal primes]\label{terminal}
+If an admissible triple has a prime $p$ in $(n-i,n]$, then it is not bad.
+\end{lemma}
+\begin{proof}
+As $i<j\le n/2$, we have $p>n/2\ge j>i$ and $p>n-i\ge n-j$. Thus $p$ occurs exactly once in $n!$ and in none of $i!, (n-i)!, j!, (n-j)!$. It divides both binomial coefficients and satisfies the required threshold.
+\end{proof}
+
+\begin{lemma}\label{confine}
+If $(n,i,j)$ is bad and $i\ge M=2^{100}$, then $n<2^{110}i$.
+\end{lemma}
+\begin{proof}
+Let $\vartheta(x)=\sum_{p\le x}\log p$. For every positive integer $m$, primes in $(m,2m]$ divide $\binom{2m}{m}<4^m$. Summing over dyadic intervals up to the least power of two at least $x$ gives $\vartheta(x)<4x\log2<3x$ for $x\ge2$. Hence
+\[
+ \pi(i-1)\le\sqrt i+\frac{2\vartheta(i)}{\log i}
+ \le\frac{8i}{\log i}\qquad(i\ge2),
+\]
+using $\log i\le\sqrt i$. This does not use a prime-counting table.
+
+Put $l=\log i>64$ (use $\log2>2/3$). First suppose $j\le3i/2$. By the rough-part transfer (Lemma 2.1 of \cite{vdr}), $V_i(n)\mid\binom ji$. As in the proof of Lemma~\ref{pair}, the complementary small-prime part of $\binom ni$ is at most $n^{\pi(i-1)}$. Consequently
+\[
+ (n/j)^i\le\frac{\binom ni}{\binom ji}\le n^{\pi(i-1)}.
+\]
+This yields $(1-8/l)\log(n/i)\le8+\log(3/2)<9$, so $n<e^{18}i<2^{110}i$.
+
+Now suppose $j>3i/2$. We use the orbit--discriminant estimate (the second assertion of Theorem 5.3 of \cite{vdr}, whose discriminant argument applies directly in this range) and its Lemma 5.4. With $G=\g(\binom ni,\binom nj)$ and $J_i=\prod_{\nu=1}^i\nu^\nu$, these give
+\[
+ (4n/27)^{i/4}J_i^{-1/(2i-2)}<G\le n^{\pi(i-1)}.
+\]
+Here $J_i\le i^{i(i+1)/2}$, so
+\[
+ \left(1-\frac{4\pi(i-1)}i\right)\log n
+ <\log(27/4)+\frac{i+1}{i-1}l.
+\]
+Using the elementary bound for $\pi(i-1)$ and subtracting $(1-32/l)l$ gives
+\[
+ \left(1-\frac{32}{l}\right)\log(n/i)
+ <32+\log(27/4)+\frac{2l}{i-1}<36.
+\]
+The left coefficient is greater than $1/2$. Thus $n<e^{72}i<2^{110}i$. This proof does not need the exclusion of $j\le3i/2$ in Proposition 2.4 of \cite{vdr}, nor its prime-counting estimates in Lemma 5.5.
+\end{proof}
+
+\section{An explicit prime interval without numerical zero checks}\label{sec:analytic}
+We give a coarse analytic estimate with constants suited to the present application. No claim of sharpness is made. The inputs from classical zeta theory are the Euler product and summation formula, functional equation, Hadamard factorization and the integrated von Mangoldt explicit formula; these are independent of numerical zero verification and of the Riemann hypothesis.
+
+\begin{lemma}[Finite-height zero exclusion]\label{zerofree}
+Put $T_0=2^{400}$ and $\eta=2^{-2048}$. Every nontrivial zero $\rho=\beta+it$ of $\zeta$ with $|t|\le T_0$ satisfies $\beta<1-\eta$. Moreover, counting zeros with multiplicity,
+\begin{equation}\label{zerosum}
+ \sum_{\rho}\frac1{|\rho|^2}<32.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $\Re z=\sigma>0$, $z\ne1$, Euler summation gives
+\begin{equation}\label{eulerzeta}
+ \zeta(z)=\frac{z}{z-1}-z\int_1^\infty\{u\}u^{-z-1}\,du,
+\end{equation}
+where $\{u\}$ is the fractional part. If $\zeta(z)=0$ and $\sigma>0$, then $|z-1|\ge\sigma$. In particular, no zero has $\beta\ge3/4$ and $|t|\le1/2$, since $|\rho-1|\le\sqrt5/4<3/4$ for $3/4\le\beta\le1$.
+
+For $\sigma>1$, the Euler product and $3+4\cos\theta+\cos(2\theta)=2(1+\cos\theta)^2\ge0$ imply
+\begin{equation}\label{dlvp}
+ 1\le\zeta(\sigma)^3|\zeta(\sigma+it)|^4|\zeta(\sigma+2it)|.
+\end{equation}
+Suppose $1/2\le|t|\le T_0$ and $\beta\ge1-\eta$. Take $\sigma=1+\eta$. For $1/2\le\Re z\le2$ and $1/2\le|\Im z|\le T_0$, differentiating \eqref{eulerzeta} gives
+\[
+ |\zeta'(z)|\le |z-1|^{-2}+(\Re z)^{-1}+|z|(\Re z)^{-2}
+ <16(T_0+2).
+\]
+Thus $|\zeta(\sigma+it)|\le32(T_0+2)\eta$ by integrating from the putative zero. Also $\zeta(\sigma)\le2/\eta$ by the integral test, and \eqref{eulerzeta} gives $|\zeta(\sigma+2it)|\le4(T_0+1)$. Substitution into \eqref{dlvp} implies
+\[
+ 1\le2^{25}(T_0+2)^4(T_0+1)\eta<2^{-18},
+\]
+a contradiction. The small-$|t|$ argument above handles the other zeros in the specified height range.
+
+To prove \eqref{zerosum}, use the classical identity (the logarithmic derivative of the completed zeta Hadamard product at zero, with conjugate zeros grouped; see \cite{davenport})
+\[
+ S_0:=\sum_\rho\Re(1/\rho)=1+\frac{\gamma_{\!E}}2-\frac12\log(4\pi)<\frac32,
+\]
+where $\gamma_E$ is Euler's constant. For $\beta\ge1/4$, $|\rho|^{-2}\le4\Re(1/\rho)$. If $\beta<1/4$, reflection gives $\rho'=1-\overline\rho$ with $\Re\rho'>3/4$, so the small-$|t|$ argument forces $|t|>1/2$. In this case $|\rho'|^2/|\rho|^2<5$, hence $|\rho|^{-2}<7\Re(1/\rho')$. Reflection preserves multiplicity. Summing the two bounds gives at most $11 S_0<32$, as required. No zero ordinate has been estimated numerically.
+\end{proof}
+
+\begin{lemma}[A deliberately weak explicit short interval]\label{primeanalytic}
+For every real $y\ge 2^{2^{2060}}$ and every real $a$ with $y/2\le a<y$ and $y-a>2^{-110}y$, there is a prime in $(a,y]$.
+\end{lemma}
+\begin{proof}
+Let $\Lambda$ denote the von Mangoldt function and define
+\[
+ I(x)=\frac12\sum_{m\le x}\Lambda(m)(x-m)^2\qquad(x\ge2).
+\]
+The twice-integrated explicit formula is
+\begin{equation}\label{smooth}
+ I(x)=\frac{x^3}{6}-\sum_\rho\frac{x^{\rho+2}}{\rho(\rho+1)(\rho+2)}
+       +P_2(x)+E(x),
+\end{equation}
+where $P_2$ is a fixed polynomial of degree at most two and $|E(x)|\le x^2$. For clarity, this follows by applying the integrated von Mangoldt formula (e.g. \cite[Lemma 2.1, $q=1$]{pr}, which is purely analytic) on $[2,x]$ with weight $g(u)=x-u$. The main term is $\int_2^x(x-u)u\,du=x^3/6$ plus a polynomial; integrating the zero term $u^\rho/\rho$ yields the displayed zero term plus constant and linear endpoint terms. Their coefficient sums converge absolutely by \eqref{zerosum}. The constant term $-\log(2\pi)$ contributes a polynomial. The trivial-zero term $-\frac12\log(1-u^{-2})$ lies between $0$ and $1$ for $u\ge2$, and its weighted integral has absolute value at most $x^2$. This proves \eqref{smooth}, including convergence, without using numerical estimates from \cite{pr}.
+
+For the zero term in \eqref{smooth}, $|\rho+1|\ge|\rho|$ and $|\rho+2|\ge2$. At $|\Im\rho|>T_0$ we also have $|\rho+2|>T_0$. Lemma~\ref{zerofree} therefore gives
+\begin{equation}\label{smoothbound}
+ |I(x)-x^3/6-P_2(x)|
+ \le16x^{3-\eta}+\frac{32}{T_0}x^3+x^2.
+\end{equation}
+Set $h=(y-a)/3>y/2^{112}$. Define the third difference
+\[
+ D_h=I(y)-3I(y-h)+3I(y-2h)-I(y-3h).
+\]
+All four arguments are at least $y/2$. The difference of $x^3/6$ is $h^3$ and the quadratic polynomial cancels. By \eqref{smoothbound},
+\[
+ |D_h-h^3|\le128y^{3-\eta}+\frac{256}{T_0}y^3+8y^2.
+\]
+Our threshold gives $y^{-\eta}\le2^{-4096}$, while $T_0=2^{400}$. The displayed error is less than $2^{-390}y^3$, which is less than $h^3/4$ because $h^3>2^{-336}y^3$.
+
+On the other hand, the definition of $I$ shows that only $a<m\le y$ can contribute to $D_h$: for $m\le a$ the third difference of $(x-m)^2/2$ vanishes. The coefficient of any such $\Lambda(m)$ has absolute value at most $4y^2$, by the triangle inequality. If $(a,y]$ contains no prime, its nonzero contributions come from prime powers of exponent at least two. There are at most $\sqrt y\log_2 y$ such powers, and $\Lambda(m)\le\log_2 y$. This would imply
+\[
+ |D_h|\le4y^{5/2}(\log_2 y)^2\le2^{-490}y^3<h^3/4.
+\]
+For the middle inequality write $L=\log_2 y\ge1024$; the function $4L^2 2^{-L/2}$ is decreasing for $L\ge1024$ and equals $2^{-490}$ at $1024$. The last bound contradicts $D_h>3h^3/4$. Thus a prime exists in the stated interval.
+\end{proof}
+
+\begin{corollary}[Large-index row bound]\label{tailpure}
+Every bad triple with $i\ge2^{100}$ satisfies $n<2^{2^{2060}}$.
+\end{corollary}
+\begin{proof}
+If $n\ge2^{2^{2060}}$, Lemma~\ref{confine} gives $i>2^{-110}n$, while $n-i>n/2$. Apply Lemma~\ref{primeanalytic} with $y=n$ and $a=n-i$, then use Lemma~\ref{terminal}. This contradicts badness.
+\end{proof}
+
 \section{Conclusion and status of the dependencies}
-The cited index reduction excludes $i=1,2$ and $i\ge1476$. Lemmas~\ref{high} and \ref{cubic} prove Theorem~\ref{main}. The announced rational inequality in \cite{alp,waterloo}, at parameter $r=8$, has exponent $1+1/(r+1)=10/9$ and constant $K_*=2^{2^{2^{12r+90}}}=2^{2^{2^{186}}}$. Since $2^{400000}K_*^{21}<2^{900}K_*^{69}$, Corollary~\ref{explicit} follows. The tower notation is literal; no claim is made that it can be expanded or used for a practical search.
+For $i=1,2$, every prime dividing $\binom ni$ meets the threshold $p\ge i$. If the triple were bad, then $\binom ni$ and $\binom nj$ would be coprime. The identity
+\[
+ \binom ni\binom{n-i}{j-i}=\binom nj\binom ji
+\]
+would imply $\binom ni\mid\binom ji$, contrary to $0<\binom ji<\binom ni$. Thus these indices are excluded without any computation. Lemma~\ref{cubic} covers $i=3$. For $4\le i<2^{100}$ apply Lemma~\ref{highgeneric} with $M=2^{100}$ and $C=M^M$. The base-two logarithm of the coefficient in the second term of \eqref{genericbound} is
+\[
+ 21\cdot101+\frac{70}{3}(300+100M)<2^{113},
+\]
+while $\log_2(2C^7)=1+700M<2^{113}$. Hence $n<2^{2^{113}}K^{21}$ in this index range. Corollary~\ref{tailpure} covers $i\ge2^{100}$. This proves Theorem~\ref{main}. The announced rational inequality in \cite{alp,waterloo}, at parameter $r=8$, has exponent $1+1/(r+1)=10/9$ and constant $K_*=2^{2^{2^{12r+90}}}=2^{2^{2^{186}}}$. Both $2^{2^{113}}K_*^{21}$ and $2^{2^{2060}}$ are strictly below $2^{900}K_*^{69}$: use $\log_2K_*=2^{2^{186}}$, $2^{186}>2060$. Corollary~\ref{explicit} follows. The tower notation is literal; no claim is made that it can be expanded or used for a practical search.
 
 The earlier public record of Plasma AI \cite{plasmaguide,plasmaeff} contains a conditional cubic bound $n<10^{263}K^{69}$ and effective bounds for particular indices. Its effectivity note already selects the largest powers of 2 and 3 at index four and bounds their cofactors. Our cubic result therefore must not be presented as the first conditional finiteness result, and no priority is claimed for using maximal small-prime powers. The contribution isolated here is a uniform quantitative reduction at $i\ge4$, together with an explicit all-index consequence. A complete priority assessment remains to be made. The recent preprints indexed by aiXiv \cite{aixiv} include much larger finite exclusions and results for large indices, which are logically distinct from the bound proved here.
 
-The displayed deductions and constants have been checked algebraically in preparing the draft; the full proofs of \cite{vdr} and their computational dependencies have not been independently recertified here. The cubic argument and elementary constants are supplied in full; an external proof audit is still needed. The source of the announced numerical $abc$ inequality is a statement archive with proof placeholders, not an independently verified proof of $abc$. Accordingly the numerical result is conditional. The note neither establishes an unconditional result of this scope nor settles the original question. An independent mathematical audit and a more complete priority search are required before journal submission.
+The main proof no longer invokes the numerically assisted estimates in Lemma 5.5 or Theorem 5.6 of \cite{vdr}; the large-index confinement uses the algebraic orbit estimate only in its stated $j>3i/2$ range. The new prime-interval argument uses a coarse zero-free strip proved directly from Euler summation, the classical integrated explicit formula, and elementary bounds. In particular it does not assume the Riemann hypothesis or use a list of numerically certified zeros. The elementary constant checks supplied with this draft are optional and are not proof certificates for an exhaustive search. The original sharper bound as a function of $K$ remains available in Appendix~\ref{app:short}, which uses numerically assisted external estimates. The problem-specific inputs of \cite{vdr} have not been independently recertified in full; the new analytic argument and the cubic proof also require an independent audit. The source of the announced numerical $abc$ inequality is a statement archive with proof placeholders, not an independently verified proof of $abc$. Accordingly the numerical result is conditional. The note neither establishes an unconditional result of this scope nor settles the original question. An independent mathematical audit and a more complete priority search are required before journal submission.
+
+
+\appendix
+\section{A shorter route using published numerical estimates}\label{app:short}
+The previous draft's sharper coefficient for a general $K$ can be retained without using the exhaustive prime-gap table in Theorem 5.6 of \cite{vdr}. This appendix is not an input to Theorem~\ref{main} or Corollary~\ref{explicit}.
+
+\begin{lemma}[A bounded large-index tail]\label{tail}
+Every bad triple with $i\ge1476$ satisfies $n\le4\cdot10^{18}$.
+\end{lemma}
+\begin{proof}
+We use Lemma 5.5 of \cite{vdr}, before the exhaustive prime-gap argument in its Theorem 5.6. This lemma, derived from the orbit--discriminant bound and explicit estimates for the prime-counting function, states that a bad triple with $i\ge1476$ has
+\[
+ \begin{cases}
+ n<4\cdot10^{18}, &1476\le i<e^{16},\\
+ n<6000i, &i\ge e^{16}.
+ \end{cases}
+\]
+Suppose $n>4\cdot10^{18}$. Only the second alternative is possible. Set $x=n-i$. Admissibility gives $x>n/2>2\cdot10^{18}$, so Axler's Theorem 4 \cite{axler} applies: for $x\ge6034256$ there exists a prime with
+\[
+ x<p\le x\left(1+\frac{0.087}{(\log x)^3}\right).
+\]
+Here $x<6000i$ and $\log x>10$ (indeed $e^{10}<3^{10}<2\cdot10^{18}$). Therefore
+\[
+ \frac{0.087x}{(\log x)^3}<\frac{522}{1000}i<i.
+\]
+It follows that $n-i<p\le n$. Lemma~\ref{terminal} contradicts badness. We have not needed to decide whether any smaller row is bad.
+\end{proof}
+
+
+Combining Lemma~\ref{tail}, Corollary~\ref{high}, Lemma~\ref{cubic} and the elementary exclusion of $i=1,2$ gives the earlier estimate
+\[
+ n<\max\{2^{900}K^{69},\ 2^{400000}K^{21}\}.
+\]
+The proof here uses the published explicit prime-counting estimates in Lemma 5.5 of \cite{vdr} and Axler's Theorem 4. The latter's derivation uses numerical data, including verification of zeta zeros (see the discussion following Theorem 1 in \cite{axler}). This is a different dependency profile from the main proof, even though it also avoids exhaustive prime-gap and counterexample searches.
 
 \begin{thebibliography}{99}
 \bibitem{es} P. Erd\H{o}s and G. Szekeres, Some number theoretic problems on binomial coefficients, \emph{Austral. Math. Soc. Gaz.} 5 (1978), 97--99.
 \bibitem{bloom} T. Bloom (ed.), \href{https://www.erdosproblems.com/699}{Erd\H{o}s Problem 699}, problem statement and associated references.
-\bibitem{vdr} W. van Doorn and S. Rocca, \emph{Partial Progress on Erd\H{o}s Problem \#699}, unpublished manuscript, 25 July 2026, Theorems 1.2 and 5.6, Propositions 4.2 and 4.3. \href{https://www.overleaf.com/read/ywsndhgyrzsx}{Overleaf manuscript}; \href{https://erdosproblems.ai/wiki/library/factorials_binomials/van_doorn_rocca_2026_partial_progress_erdos_problem_699}{source catalogue and proof pointers}. The manuscript attributes its problem-specific arguments to earlier work of L. Price.
+\bibitem{vdr} W. van Doorn and S. Rocca, \emph{Partial Progress on Erd\H{o}s Problem \#699}, unpublished manuscript, 25 July 2026, Lemma 2.1, Propositions 4.2 and 4.3, Theorem 5.3 and Lemma 5.4; Lemma 5.5 is used only in the appendix. Theorem 5.6 is discussed but not used. \href{https://www.overleaf.com/read/ywsndhgyrzsx}{Overleaf manuscript}; \href{https://erdosproblems.ai/wiki/library/factorials_binomials/van_doorn_rocca_2026_partial_progress_erdos_problem_699}{source catalogue and proof pointers}. The manuscript attributes its problem-specific arguments to earlier work of L. Price.
+\bibitem{axler} C. Axler, New estimates for some functions defined over primes, \emph{Integers} 18 (2018), A52, Theorem 4, \href{https://math.colgate.edu/~integers/s52/s52.pdf}{journal PDF}.
+\bibitem{davenport} H. Davenport, \emph{Multiplicative Number Theory}, 2nd ed., revised by H. L. Montgomery, Springer, 1980, Chapters 12 and 17 (Hadamard product and explicit formula).
+\bibitem{pr} D. J. Platt and O. Ramar\'e, \emph{Explicit estimates: from $\Lambda(n)$ in arithmetic progressions to $\Lambda(n)/n$}, manuscript dated 20 February 2017, Lemma 2.1, \href{https://ramare-olivier.github.io/Maths/PsiTilde-12-5EM.pdf}{PDF}. Only the integrated explicit formula is used.
 \bibitem{cutoff} Plasma AI, \href{https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/cutoff_and_cubic}{Erd\H{o}s 699: cutoff 35 and the cubic case}, 2026, Sections 5--6.
 \bibitem{prior} Erd\H{o}s 699 research project (repository \texttt{zpx320/erdos-699}), \emph{Quantitative Bounds and Finiteness Results for Erd\H{o}s Problem \#699}, research preprint v0.1, 8 December 2026, Sections 2 and 4, \href{https://github.com/zpx320/erdos-699/blob/e423bb6220cda34ccb9b2b2793ec99bc176059ab/paper/main.tex}{pinned LaTeX source}.
 \bibitem{plasmaguide} Plasma AI, \href{https://erdosproblems.ai/wiki/research/erdos_699}{Erd\H{o}s 699: current results and remaining questions}, updated 19 October 2026; see the linked conditional cubic argument and earlier effectivity investigations.

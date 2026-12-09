@@ -1,4 +1,4 @@
-All elementary constant checks passed.
-Minimum pair-extraction exponent: 8/7 at i=6.
-1472 indices checked, i=4 through i=1475.
-No counterexample search or independent proof audit was performed.
+All optional exact arithmetic checks passed.
+The general prime-pair exponent is proved algebraically in the text.
+No enumeration of indices, counterexamples, primes, or zeta zeros was performed.
+No independent mathematical proof audit was performed.
