@@ -1,6 +1,6 @@
 # Explicit Effective Finiteness for Erdos Problem #699
 
-Research note, draft 0.1, 9 December 2026. A continuation of the author's earlier repository `zpx320/erdos-699`, not a competing result. The project name is used in the author field until the human author finalizes the byline.
+Research note, draft 0.1, 9 December 2026. A continuation of the author's earlier repository `zpx320/erdos-699`, not a competing result. Author: zpx320.
 
 - `main.pdf`: English preprint draft.
 - `main.tex`: complete LaTeX source. Compile with `latexmk -pdf main.tex`.
