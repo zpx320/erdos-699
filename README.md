@@ -15,6 +15,18 @@ Draft 0.2 proves this bound without exhaustive prime-gap tables, numerical prime
 
 [Constant checks](erdos699-effective-finiteness/verify_constants.py) · [Dependencies and review status](erdos699-effective-finiteness/REVIEW.md)
 
+### Lean proof of the earlier manuscript (Draft 0.1)
+
+The Lean theorem `Erdos699.OldDraft.full_row_bound` proves that every counterexample satisfies $n < \max(2^{900}K^{69}, 2^{400000}K^{21})$. Its inputs are the rational $abc$ inequality at exponent $10/9$ with constant $K$, and two results of van Doorn and Rocca supplied as hypotheses: the index reduction to $i \le 1475$ and the rough-part estimate. Lean derives the $i=3$ bound from the rational $abc$ input alone. Substituting the announced explicit $abc$ constant gives the numerical bound in `full_explicit_row_bound`. [Lean proof and theorem statements](lean/old-draft/Erdos699/OldDraft.lean)
+
+To check the proof with the pinned Lean and mathlib versions, run from the repository root:
+
+```sh
+cd lean/old-draft
+lake exe cache get
+lake build Erdos699.OldDraft
+```
+
 ## First paper and computational certificates
 
 **Quantitative Bounds and Finiteness Results for Erdős Problem #699**  
