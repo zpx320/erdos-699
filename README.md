@@ -2,13 +2,18 @@
 
 ## Second paper · Effective finiteness for the full Erdős–Szekeres conjecture
 
+| Manuscript version | Large-index argument | Paper and source |
+|---|---|---|
+| **Current · Draft 0.2** | Proves an explicit short-interval prime estimate without exhaustive prime-gap tables. | [PDF](erdos699-effective-finiteness/main.pdf) · [LaTeX](erdos699-effective-finiteness/main.tex) |
+| **Earlier · Draft 0.1** | Uses the van Doorn–Rocca index reduction, which excludes indices ≥ 1476 and relies on computational estimates. | [PDF](https://github.com/zpx320/erdos-699/blob/v0.2/erdos699-effective-finiteness/main.pdf) · [LaTeX](https://github.com/zpx320/erdos-699/blob/v0.2/erdos699-effective-finiteness/main.tex) · [Release archive](https://github.com/zpx320/erdos-699/releases/tag/v0.2) |
+
 **Under the stated hypotheses, the second paper proves effective finiteness for every admissible pair of indices in Erdős Problem #699.** A counterexample would be a row $n$ and indices $1 \le i < j \le n/2$ for which the two binomial coefficients share no prime divisor $p \ge i$. Assuming the rational $abc$ inequality with exponent $10/9$ and constant $K \ge 1$, and using the algebraic estimates of van Doorn and Rocca, every such counterexample satisfies
 
 **n < max(2<sup>900</sup>K<sup>69</sup>, 2<sup>2<sup>113</sup></sup>K<sup>21</sup>, 2<sup>2<sup>2060</sup></sup>).**
 
-Draft 0.2 proves this bound without exhaustive prime-gap tables, numerical prime-counting estimates or numerical verification of zeta zeros. Appendix A gives the sharper earlier bound for general K using numerical inputs. The [previous paper and source package](https://github.com/zpx320/erdos-699/releases/tag/v0.2) remain available. Substituting Alpöge’s announced explicit constant gives $n < 2^{900+69\cdot 2^{2^{186}}}$. Whether any exception occurs below that bound remains open.
+Draft 0.2 proves this bound without exhaustive prime-gap tables, numerical prime-counting estimates or numerical verification of zeta zeros. Appendix A gives the sharper earlier bound for general K using numerical inputs. Substituting Alpöge’s announced explicit constant gives $n < 2^{900+69\cdot 2^{2^{186}}}$. Whether any exception occurs below that bound remains open.
 
-[Read the second paper (PDF)](erdos699-effective-finiteness/main.pdf) · [LaTeX source](erdos699-effective-finiteness/main.tex) · [Constant checks](erdos699-effective-finiteness/verify_constants.py) · [Dependencies and review status](erdos699-effective-finiteness/REVIEW.md)
+[Constant checks](erdos699-effective-finiteness/verify_constants.py) · [Dependencies and review status](erdos699-effective-finiteness/REVIEW.md)
 
 ## First paper and computational certificates
 
