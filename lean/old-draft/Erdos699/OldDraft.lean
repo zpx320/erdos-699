@@ -111,8 +111,6 @@ theorem explicit_row_bound_of_cubic {n i j H : ℕ} (lower : 2^14 ≤ H)
 theorem towerExponent_large {t : ℕ} (ht : 14 ≤ t) : (2:ℕ)^14 ≤ 2^t :=
   Nat.pow_le_pow_right (by decide) ht
 
-theorem announced_parameter : 14 ≤ (2:ℕ)^186 := by decide
-
 
 /-- Cancel the radical in the tenth power of a height/radical estimate. -/
 private theorem clear_abc {L R H C K : ℝ} (hR : 0 < R) (hH : 0 ≤ H)
@@ -1738,15 +1736,55 @@ private theorem towerHeight_lower {t : ℕ} (ht : 14 ≤ t) : 2^14 ≤ towerHeig
   towerExponent_large ht
 
 attribute [irreducible] towerHeight
-abbrev announcedHeight := towerHeight (2^186)
 
-theorem announcedHeight_lower : 2^14 ≤ announcedHeight :=
-  @towerHeight_lower (2^186) announced_parameter
+/-- Binary tower T_r(t), kept symbolic even at large arguments. -/
+def binaryTower : ℕ → ℕ → ℕ
+  | 0, t => t
+  | r+1, t => towerHeight (binaryTower r t)
 
-/-- Numerical bound when the announced explicit abc constant is supplied. -/
+private theorem tower_lower {t : ℕ} (ht : 14 ≤ t) (r : ℕ) :
+    2^14 ≤ binaryTower (r+1) t := by
+  induction r with
+  | zero => exact towerHeight_lower ht
+  | succ r ih => exact towerHeight_lower ((by decide : 14 ≤ 2^14).trans ih)
+
+attribute [irreducible] binaryTower
+
+/-- OpenAI, The abc conjecture, Theorem A. At ε = 1/9, N = 1 + 9 = 10.
+The multiplier is 2^openAIHeight = T₆(10¹⁶). -/
+abbrev openAIHeight := binaryTower 5 (10^16)
+
+theorem openAIHeight_lower : 2^14 ≤ openAIHeight :=
+  @tower_lower (10^16) (by decide) 4
+
+/-- General multiplier interface specialized to the revised paper. -/
 theorem full_explicit_row_bound {n i j : ℕ}
-    (abc : RationalABC ((2:ℝ)^announcedHeight)) (inputs : IndexInputs) (bad : Bad n i j) :
-    (n:ℝ) < (2:ℝ)^(900+69*announcedHeight) :=
-  @full_power_row_bound n i j announcedHeight announcedHeight_lower abc inputs bad
+    (abc : RationalABC ((2:ℝ)^openAIHeight)) (inputs : IndexInputs) (bad : Bad n i j) :
+    (n:ℝ) < (2:ℝ)^(900+69*openAIHeight) :=
+  @full_power_row_bound n i j openAIHeight openAIHeight_lower abc inputs bad
+
+open UniqueFactorizationMonoid in
+/-- Theorem A at ε = 1/9, with the maximum raised to the ninth power. -/
+def EffectiveABCAtNinth (H : ℕ) : Prop :=
+  ∀ x y z : ℕ, 0 < x → 0 < y → x+y=z → x.Coprime y →
+    (z:ℝ)^9 ≤ max (((2:ℝ)^H)^9) (((radical (x*y*z) : ℕ):ℝ)^10)
+
+open UniqueFactorizationMonoid in
+theorem rationalABC_of_effective {H : ℕ} (bound : EffectiveABCAtNinth H) :
+    RationalABC ((2:ℝ)^H) := by
+  have hk : (1:ℝ) ≤ 2^H := one_le_pow₀ (by norm_num)
+  refine ⟨hk,?_⟩
+  intro x y z hx hy cop sum
+  have hr : (1:ℝ) ≤ ((radical (x*y*z) : ℕ):ℝ) := by
+    exact_mod_cast (Nat.radical_pos (x*y*z) : 1 ≤ radical (x*y*z))
+  exact (bound x y z hx hy sum cop).trans (max_le
+    (le_mul_of_one_le_right (by positivity) (one_le_pow₀ hr))
+    (le_mul_of_one_le_left (by positivity) (one_le_pow₀ hk)))
+
+/-- All indices, starting from the maximum form of OpenAI's Theorem A. -/
+theorem openAI_row_bound {n i j : ℕ} (bound : EffectiveABCAtNinth openAIHeight)
+    (inputs : IndexInputs) (bad : Bad n i j) :
+    (n:ℝ) < (2:ℝ)^(900+69*openAIHeight) :=
+  full_explicit_row_bound (rationalABC_of_effective bound) inputs bad
 
 end Erdos699.OldDraft

@@ -19,7 +19,9 @@ Draft 0.2 avoids exhaustive prime-gap tables, numerical prime-counting estimates
 
 ### Lean proof of the earlier manuscript (Draft 0.1)
 
-The Lean theorem `Erdos699.OldDraft.full_row_bound` proves that every counterexample satisfies $n < \max(2^{900}K^{69}, 2^{400000}K^{21})$. The Lean project takes the rational $abc$ inequality, the index reduction to $i\le1475$ and the rough-part estimate as external inputs. The cubic proof uses only the $abc$ input. The OpenAI multiplier applies to the general theorem. `full_explicit_row_bound` records the historical specialization. [Lean proof and theorem statements](lean/old-draft/Erdos699/OldDraft.lean)
+The Lean theorem `Erdos699.OldDraft.full_row_bound` proves $n < \max(2^{900}K^{69}, 2^{400000}K^{21})$. The general power-of-two version is `full_power_row_bound`. The cubic proof uses only the rational $abc$ input.
+
+`openAI_row_bound` derives $n<2^{900+69T_5(10^{16})}$ from Theorem A at $\varepsilon=1/9$ and the two van Doorn–Rocca results (the index reduction to $i\le1475$ and the rough-part estimate). These three results enter as external inputs. Lean handles both cases of the maximum in Theorem A, expressed in ninth powers, then applies `full_explicit_row_bound` with $K=T_6(10^{16})$. [Lean proof and theorem statements](lean/old-draft/Erdos699/OldDraft.lean)
 
 To check the proof with the pinned Lean and mathlib versions, run from the repository root:
 
