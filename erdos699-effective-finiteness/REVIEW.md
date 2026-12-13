@@ -13,6 +13,6 @@ This package is a research draft. Compilation, layout inspection, checksum valid
 
 ## Release checks
 
-- Preserve the exact announced rational abc statement (r=8) and the source provenance. Do not represent the publicly released statement archive as a verified proof.
+- Check the specialization of OpenAI’s Theorem A at ε = 1/9, including the six iterations defining K and the five iterations defining log₂ K.
 - Verify bibliographic metadata and compare the earlier effectivity notes, Price, van Doorn and Rocca, and subsequent reports. No claim of priority is made. The repository zpx320/erdos-699 is the project's own prior work.
 - Human author approval, independent proof audit, and complete dependency and priority checks are required before journal submission. The preprint is not peer reviewed.

@@ -11,10 +11,10 @@
 \newcommand{\eps}{\varepsilon}
 \title{Quantitative Bounds and Finiteness Results\\for Erd\H{o}s Problem \#699}
 \author{Erd\H{o}s 699 research project}
-\date{Research preprint, version 0.1 \quad 8 December 2026}
+\date{Research preprint, version 0.1 \quad Revised 13 December 2026}
 \begin{document}\maketitle
 \begin{abstract}
-We study pairs of binomial coefficients in a common row having no common prime as large as the smaller index. At index three we bound the number of exceptional pairs through row $X$ by $O_\eps(X^{15/79+\eps})$. The proof counts integral points in a thin neighborhood of a cubic-root graph and treats the polynomial components of the auxiliary curve separately. Two primitive additive triples yield finiteness under rational $abc$. If $H\le K\rad(abc)^{10/9}$ for every primitive positive triple of height $H$, each exceptional pair satisfies $n\gcd(n,j)^{48}<2^{900}K^{69}$. A numerical choice of $K$ is conditional on an explicit statement announced by Alp\"oge. Offline certificates exclude all rows up to $2^{64}$ at index three and $2^{1024}$ at indices four and five. The higher rows at these indices remain open in this work.
+We study pairs of binomial coefficients in a common row having no common prime as large as the smaller index. At index three we bound the number of exceptional pairs through row $X$ by $O_\eps(X^{15/79+\eps})$. The proof counts integral points in a thin neighborhood of a cubic-root graph and treats the polynomial components of the auxiliary curve separately. Applying the effective $abc$ theorem of OpenAI to two primitive additive triples gives $n\gcd(n,j)^{48}<2^{900}K^{69}$ with an explicit multiplier $K$ at exponent $10/9$. Offline certificates exclude all rows up to $2^{64}$ at index three and $2^{1024}$ at indices four and five. The higher rows at these indices remain open in this work.
 \end{abstract}
 \section{Problem and scope}
 Erd\H{o}s and Szekeres \cite{es} asked whether for $1\le i<j\le n/2$ there always exists a prime $p\ge i$ dividing both $\binom ni$ and $\binom nj$. Call a triple \emph{bad} if no such prime exists. Write $B_3(X)$ for the number of bad pairs $(n,j)$ at $i=3$, $n\le X$. Replacing $p\ge i$ by $p>i$ changes the question even at $(n,i,j)=(10,3,5)$, where the gcd is $12$.
@@ -47,7 +47,7 @@ $0<m-(ZN^2/4)^{1/3}\le3/s^2$.
 The labels at $L$ give $L\mid3jc$ and $(s,L)=1$, so $m$ is integral. For $p^k\Vert T$, $p$ is odd and coprime to $sL$. At an active power the labels $0,2$ give $p^k\mid m$, since $n\equiv2$; label $1$ gives $p^k\mid N-2h$ and $p^{2k}\mid(j-1)(c-1)$. Use $s^2m-3=3(j-1)(c-1)/L$. At the inactive power $3^1\Vert T$ the numerator of $m$ supplies a factor 3. This proves both remaining integrality assertions. Positivity follows from $j<c$ and $j,c>1$. For the first identity, after multiplication by $T^2/m^2$ the required equality reduces to $m((sN-2)^2-s^2N^2)=-12h(N-h)$, which is its definition. Subtract $4m^3s^2$ from the expansion of $Z(sN-2)^2=4m^2(s^2m-3)$ and apply \eqref{eq:m} to obtain \eqref{eq:s}. Finally $jc\le n^2/4$, $n\ge8$, $n-2j\le S$ give the three size bounds. Factor the difference of cubes in \eqref{eq:m}; its quadratic factor is at least $m^2$.
 \end{proof}
 
-\section{An unconditional count}
+\section{Counting exceptional pairs}
 \begin{theorem}\label{count}For every $\eps>0$, $B_3(X)\ll_\eps X^{15/79+\eps}$.
 \end{theorem}
 \begin{proof}
@@ -125,11 +125,11 @@ Using $F\le2bw$, $k\ge s$ and $v\le\sqrt{3n}$ yields $H_2/R_2\ge\sqrt n/(108\sqr
 \end{proof}
 
 \begin{theorem}\label{abc}
-Suppose $H\le K R^{10/9}$ for every primitive positive additive triple. Every bad cubic pair satisfies
+Let $K$ be any valid multiplier in the rational $abc$ inequality $H\le K R^{10/9}$ for primitive positive additive triples. Every bad cubic pair satisfies
 \[
                   n s^{48}<2^{900}K^{69}.
 \]
-In particular ordinary rational $abc$ implies finiteness at $i=3$. Under the separate explicit statement of Alp\"oge \cite{alp}, one may take $K=2^{2^{2^{186}}}$.
+In particular, there are only finitely many such pairs. One explicit choice is $K=T_6(10^{16})$, where $T_0(t)=t$ and $T_{r+1}(t)=2^{T_r(t)}$.
 \end{theorem}
 \begin{proof}
 Suppose both triples satisfy $H_i/R_i\le M H_i^d$, $0<d\le1/8$. By Proposition~\ref{two},
@@ -142,7 +142,10 @@ Set $\lambda=(1+d)/(1+2d)$ and $\gamma=1/2-2d-3d\lambda$. Since $P\ge Q$ and $\l
  n^\gamma s^{1+2d}\le1728\,3^d(3888\,108^d)^\lambda M^{1+\lambda}.\label{eliminate}
 \end{equation}
 Use $d=1/10$, $M=K^{9/10}$, $\lambda=11/12$, $\gamma=1/40$. The integer comparison
-$1728^{120}3^{12}3888^{110}108^{11}<2^{2700}$ shows that raising \eqref{eliminate} to power 40 gives the stated bound. Ordinary $abc$ supplies existence of $K$ at exponent $10/9$. The explicit statement specializes at parameter $8$ to this exponent and $12\cdot8+90=186$. The public Lean statement ends with a proof placeholder. Our numerical specialization assumes its truth; the verification scripts certify only the elementary arithmetic in this specialization.
+\[1728^{120}3^{12}3888^{110}108^{11}<2^{2700}\]
+shows that raising \eqref{eliminate} to power 40 gives the stated bound.
+
+Write $T_0(t)=t$ and $T_{r+1}(t)=2^{T_r(t)}$. OpenAI \cite[Theorem~A]{oai} gives the multiplier $T_6(10^{15}N)$ with $N=1+\lceil 1/\varepsilon\rceil$. Taking $\varepsilon=1/9$ gives $N=10$ and $K_*=T_6(10^{16})$. Each primitive triple is pairwise coprime. Thus $H/R\le K_*^{9/10}H^{1/10}$, as required.
 \end{proof}
 
 \begin{proposition}
@@ -188,7 +191,7 @@ All 2,293 stored factorizations and all 831 odd-prime witness maps in this compu
 \end{proof}
 
 \section{Outstanding questions and review status}
-The explicit upper bound of Theorem~\ref{abc} leaves an enormous interval above the certified lower cutoff. The quality criterion supplies neither an enumeration of the relevant primitive triples nor an economical search to that height. An unconditional restriction on the two radicals simultaneously, or a proof that the remaining high-digit Lucas conditions are incompatible, would address this gap. At indices four and five our numerical bounds are lower cutoffs for a possible exception. The coefficient of the ordinary $abc$ inequality is not thereby made computable.
+The explicit upper bound of Theorem~\ref{abc} leaves an enormous interval above the certified lower cutoff. The quality criterion supplies neither an enumeration of the relevant primitive triples nor an economical search to that height. A stronger restriction on the two radicals simultaneously, or a proof that the remaining high-digit Lucas conditions are incompatible, would address this gap. At indices four and five our numerical bounds are lower cutoffs for a possible exception.
 
 The software was rerun on the distributed data. No independent human proof audit, peer review or proof-assistant verification of the theorems is documented. The disposition of earlier draft claims are distributed with the source.
 \begin{thebibliography}{99}
@@ -200,7 +203,7 @@ The software was rerun on the distributed data. No independent human proof audit
 \bibitem{plasma} Plasma AI, \href{https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims/2026_10_19_plasma_ai}{A common prime at index seven and at every index from nine}, October 2026.
 \bibitem{atlas} \href{https://github.com/techno-optimist/erdos-frontier-atlas}{Erd\H{o}s Frontier Atlas}, public GitHub computational record, entry 699.
 \bibitem{formal} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/699.lean}{Formal Conjectures: Erd\H{o}s Problem 699}, Lean declarations.
-\bibitem{alp} L. Alp\"oge, \href{https://alpo.ge/statements_only.tar.gz}{Released theorem statements}, file \texttt{AbcInequalityRationals.lean}, December 2026. See also \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}{the Waterloo statement index}, rational $abc$ entry.
+\bibitem{oai} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\emph{The abc conjecture}}, OpenAI Math Release, 11 December 2026, Theorem~A.
 \bibitem{sw} J. Sorenson and J. Webster, Strong pseudoprimes to twelve prime bases, \emph{Math. Comp.} 86 (2017), 985--1003, \href{https://arxiv.org/abs/1509.00864}{arXiv:1509.00864}.
 \end{thebibliography}
 \end{document}

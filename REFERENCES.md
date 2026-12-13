@@ -12,9 +12,9 @@ Sources checked for v0.1 on 8 December 2026. Public manuscripts and project page
 6. Public GitHub records include a row computation over [10^7,10^8) for all indices in the Erdős Frontier Atlas, and a Lean statement in Google DeepMind's Formal Conjectures. The latter distinguishes the research question from the separately formalized Sylvester–Schur result. Neither certifies the theorems in this repository. [Atlas](https://github.com/techno-optimist/erdos-frontier-atlas/blob/main/book/BOOK.md) · [Lean file](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/699.lean)
 7. Paul J. Lee, OEIS A399402 and linked GitHub computations (2026). This record concerns failure at the strict threshold p > i and gives an exhaustive search below 10^12. A strict near-miss can have p = i as a common divisor. [OEIS and source links](https://oeis.org/A399402)
 
-## Conditional input
+## Effective rational abc
 
-Levent Alpöge, *AbcInequalityRationals.lean* (December 2026). The file extracted from the author's archive has SHA-256 `3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af`. Its NaturalInequalityAt uses coprime positive addends. It specifies tower height three and top exponent 12n+90 at epsilon 1/(n+1). Its final theorem uses `sorry`. The file is evidence of an explicit statement. It does not supply the proof or independent verification of that statement. The ordinary rational abc hypothesis in Section 4 is logically weaker and does not specify K. [Author's archive](https://alpo.ge/statements_only.tar.gz) · [Waterloo-hosted explanatory index](https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/)
+OpenAI, [*The abc conjecture*](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf), 11 December 2026, Theorem A. At $\varepsilon=1/9$, the parameter $N=1+\lceil 1/\varepsilon\rceil$ equals 10. The theorem gives $K=T_6(10^{16})$ with $T_0(t)=t$ and $T_{r+1}(t)=2^{T_r(t)}$. Both papers use this specialization.
 
 ## Computational inputs
 

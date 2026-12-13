@@ -2,9 +2,9 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
 \usepackage[margin=1.03in]{geometry}
-\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \usepackage{xcolor}
-\hypersetup{pdftitle={Explicit Effective Finiteness for Erdos Problem 699},pdfauthor={zpx320},pdfsubject={Conditional number theory research note}}
+\hypersetup{pdftitle={Explicit Effective Finiteness for Erdos Problem 699},pdfauthor={zpx320},pdfsubject={Effective finiteness via the rational abc theorem}}
 \usepackage{booktabs}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -16,40 +16,40 @@
 \newcommand{\g}{\gcd}
 \DeclareMathOperator{\ord}{ord}
 \allowdisplaybreaks[2]
-\title{Explicit Effective Finiteness for Erd\H{o}s Problem \#699\\\large A conditional consequence of rational $abc$}
+\title{Explicit Effective Finiteness for Erd\H{o}s Problem \#699}
 \author{zpx320}
-\date{Research note, draft 0.2 --- 10 December 2026}
+\date{Research note, draft 0.2 --- revised 13 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We consider the original Erd\H{o}s--Szekeres question of a common prime divisor at least $i$ of $\binom ni$ and $\binom nj$, where $1\le i<j\le n/2$. Assume that $H\le K R^{10/9}$ holds for every primitive positive additive triple of height $H$ and radical $R$. Using the rough-part and orbit--discriminant estimates of van Doorn and Rocca, we prove a uniform upper bound for every exceptional triple. Two maximal small-prime powers control bounded index intervals. For growing indices an elementary prime-counting bound and a deliberately coarse, explicit analytic short-interval argument suffice; neither an exhaustive prime-gap table nor a numerical verification of zeta zeros is needed. Together with the cubic bound from our earlier note, this gives effective finiteness for the entire problem. Under Alp\"oge's announced explicit rational $abc$ inequality, every exception satisfies $n<2^{900+69\cdot 2^{2^{186}}}$. The numerical conclusion is conditional on the announced statement, not a complete exclusion of exceptions.
+We consider the original Erd\H{o}s--Szekeres question of a common prime divisor at least $i$ of $\binom ni$ and $\binom nj$, where $1\le i<j\le n/2$. Combining the effective $abc$ theorem of OpenAI with the rough-part and orbit--discriminant estimates of van Doorn and Rocca, we prove a uniform upper bound for every exceptional triple. Two maximal small-prime powers control bounded index intervals. For growing indices an elementary prime-counting bound and a deliberately coarse, explicit analytic short-interval argument suffice; neither an exhaustive prime-gap table nor a numerical verification of zeta zeros is needed. Together with the cubic bound from our earlier note, this gives effective finiteness for the entire problem. Every exception satisfies $n<2^{900+69T_5(10^{16})}$, where $T_r$ denotes $r$ iterations of $t\mapsto 2^t$.
 \end{abstract}
 
 \section{Statement and dependencies}
 Erd\H{o}s and Szekeres \cite{es,bloom} ask whether, for each admissible triple of positive integers $(n,i,j)$ with $1\le i<j\le n/2$, there is a prime $p\ge i$ dividing both binomial coefficients $\binom ni$ and $\binom nj$. Call an admissible triple \emph{bad} if there is no such prime. The threshold is non-strict, including $p=i$ when $i$ is prime.
 
-For a positive integer $m$, write $\rad(m)=\prod_{p\mid m}p$. A primitive positive additive triple is $x+y=z$ with $x,y>0$ and $\g(x,y)=1$; its height is $z$ and its radical is $\rad(xyz)$. Our only deep additional hypothesis is the following single-exponent inequality:
+For a positive integer $m$, write $\rad(m)=\prod_{p\mid m}p$. A primitive positive additive triple is $x+y=z$ with $x,y>0$ and $\g(x,y)=1$; its height is $z$ and its radical is $\rad(xyz)$. Since $\g(x,y)=1$, the three terms are pairwise coprime. OpenAI \cite[Theorem~A]{oai} gives
 \begin{equation}
  z\le K\rad(xyz)^{10/9}\quad (K\ge1). \tag{A}\label{abc}
 \end{equation}
-In particular, the usual qualitative rational $abc$ conjecture implies the existence of a constant $K$ in (A). A computable choice of $K$ gives effective finiteness in the computational sense. We do not infer such a choice from qualitative $abc$ alone.
+Write $T_0(t)=t$ and $T_{r+1}(t)=2^{T_r(t)}$. OpenAI \cite[Theorem~A]{oai} gives the multiplier $T_6(10^{15}N)$ with $N=1+\lceil 1/\varepsilon\rceil$. Taking $\varepsilon=1/9$ gives $N=10$ and $K_*=T_6(10^{16})$. We retain $K$ in the estimates so that any valid multiplier in (A) can be used.
 
 \begin{theorem}\label{main}
-Assume (A), and use the rough-part, transfer and orbit--discriminant estimates of van Doorn and Rocca \cite{vdr}. Then every bad triple satisfies
+For every multiplier $K$ in (A), the rough-part, transfer and orbit--discriminant estimates of van Doorn and Rocca \cite{vdr} yield the following bound for every bad triple:
 \begin{equation}\label{bound}
  n<\max\bigl\{2^{900}K^{69},\ 2^{2^{113}}K^{21},\ 2^{2^{2060}}\bigr\}.
 \end{equation}
 For $i=3$ the first bound holds with $n$ replaced by $n\g(n,j)^{48}$, by the cubic argument in \cite{prior}, reproduced in Section 3. The other two bounds cover $4\le i<2^{100}$ and $i\ge2^{100}$, respectively. The prime-distribution argument in this proof uses no numerical zero-verification or prime-gap tables.
 \end{theorem}
 \begin{corollary}\label{explicit}
-Under the inputs of Theorem~\ref{main} and the announced rational $abc$ statement of Alp\"oge \cite{alp,waterloo}, every bad triple satisfies
+With the explicit multiplier $K_*$ from OpenAI \cite[Theorem~A]{oai}, every bad triple satisfies
 \[
- n<2^{900+69\cdot2^{2^{186}}}.
+ n<2^{900+69T_5(10^{16})}.
 \]
 Consequently, the original problem is reduced to an explicitly specified finite search, although the bound is far beyond a feasible exhaustive computation.
 \end{corollary}
 
-Sections 2 and 3 give the small-prime-power reduction and the cubic proof. Section 4 confines growing indices, and Section 5 completes the bound with a self-contained quantitative prime-interval argument based on classical zeta identities. We retain a shorter, numerically assisted route in Appendix~\ref{app:short}; it recovers the sharper coefficient of the previous draft for a general $K$. Neither route changes the final tower after the announced constant is substituted. The main argument does not use the large-index exclusion theorem (Theorem 5.6 of \cite{vdr}) or the numerical prime-distribution estimates in its proof.
+Sections 2 and 3 give the small-prime-power reduction and the cubic proof. Section 4 confines growing indices, and Section 5 completes the bound with a self-contained quantitative prime-interval argument based on classical zeta identities. We retain a shorter, numerically assisted route in Appendix~\ref{app:short}; it recovers the sharper coefficient of the previous draft for a general $K$. Neither route changes the final tower after the explicit multiplier is substituted. The main argument does not use the large-index exclusion theorem (Theorem 5.6 of \cite{vdr}) or the numerical prime-distribution estimates in its proof.
 
 \section{A uniform prime-pair bound for \texorpdfstring{$i\ge4$}{i >= 4}}
 We use Propositions 4.2 and 4.3 of \cite{vdr}. Let
@@ -97,7 +97,7 @@ This proves the assertion and requires no enumeration of the possible indices.
 \end{proof}
 
 \begin{lemma}[Bound for a finite index interval]\label{highgeneric}
-Assume (A), let $M\ge4$ be an integer, and put $C=M^M$. Every bad triple with $4\le i\le M$ satisfies
+Let $M\ge4$ be an integer, and put $C=M^M$. Every bad triple with $4\le i\le M$ satisfies
 \begin{equation}\label{genericbound}
  n<\max\{2C^7,\ (2M)^{21}(M^3C)^{70/3}K^{21}\}.
 \end{equation}
@@ -125,7 +125,7 @@ This proves \eqref{genericbound}.
 \end{proof}
 
 \begin{corollary}\label{high}
-Under (A), a bad triple with $4\le i\le1475$ satisfies $n<2^{400000}K^{21}$.
+A bad triple with $4\le i\le1475$ satisfies $n<2^{400000}K^{21}$.
 \end{corollary}
 \begin{proof}
 Set $M=1475$ in Lemma~\ref{highgeneric}. Then $M<2^{11}$, $2M<2^{12}$, $C<2^{16225}$, and $M^3C<2^{16258}$. Since $21\cdot12+70\cdot16258/3<400000$, the second term of \eqref{genericbound} is below the asserted bound. Also $2C^7<2^{113576}$, covering the first term.
@@ -194,7 +194,7 @@ Using $F<2bw$, $d_0\ge s$ and $v\le\sqrt{3n}$ gives $H_2/R_2\ge\sqrt n/(108\sqrt
 \end{proof}
 
 \begin{lemma}[Cubic bound]\label{cubic}
-Under (A) every bad cubic pair satisfies $ns^{48}<2^{900}K^{69}$.
+Every bad cubic pair satisfies $ns^{48}<2^{900}K^{69}$.
 \end{lemma}
 \begin{proof}
 By (A), $H/R\le K^{9/10}H^{1/10}$. Applying this to \eqref{first} and \eqref{second} gives
@@ -343,11 +343,11 @@ would imply $\binom ni\mid\binom ji$, contrary to $0<\binom ji<\binom ni$. Thus 
 \[
  21\cdot101+\frac{70}{3}(300+100M)<2^{113},
 \]
-while $\log_2(2C^7)=1+700M<2^{113}$. Hence $n<2^{2^{113}}K^{21}$ in this index range. Corollary~\ref{tailpure} covers $i\ge2^{100}$. This proves Theorem~\ref{main}. The announced rational inequality in \cite{alp,waterloo}, at parameter $r=8$, has exponent $1+1/(r+1)=10/9$ and constant $K_*=2^{2^{2^{12r+90}}}=2^{2^{2^{186}}}$. Both $2^{2^{113}}K_*^{21}$ and $2^{2^{2060}}$ are strictly below $2^{900}K_*^{69}$: use $\log_2K_*=2^{2^{186}}$, $2^{186}>2060$. Corollary~\ref{explicit} follows. The tower notation is literal; no claim is made that it can be expanded or used for a practical search.
+while $\log_2(2C^7)=1+700M<2^{113}$. Hence $n<2^{2^{113}}K^{21}$ in this index range. Corollary~\ref{tailpure} covers $i\ge2^{100}$. This proves Theorem~\ref{main}. Put $L=\log_2 K_*=T_5(10^{16})$. Since $L\ge 2^{10^{16}}>2^{2060}$, both $2^{113}+21L$ and $2^{2060}$ are smaller than $900+69L$. Thus the first term in \eqref{bound} dominates, proving Corollary~\ref{explicit}.
 
-The earlier public record of Plasma AI \cite{plasmaguide,plasmaeff} contains a conditional cubic bound $n<10^{263}K^{69}$ and effective bounds for particular indices. Its effectivity note already selects the largest powers of 2 and 3 at index four and bounds their cofactors. Our cubic result therefore must not be presented as the first conditional finiteness result, and no priority is claimed for using maximal small-prime powers. The contribution isolated here is a uniform quantitative reduction at $i\ge4$, together with an explicit all-index consequence. A complete priority assessment remains to be made. The recent preprints indexed by aiXiv \cite{aixiv} include much larger finite exclusions and results for large indices, which are logically distinct from the bound proved here.
+The earlier public record of Plasma AI \cite{plasmaguide,plasmaeff} contains a cubic bound in terms of $K$ $n<10^{263}K^{69}$ and effective bounds for particular indices. Its effectivity note already selects the largest powers of 2 and 3 at index four and bounds their cofactors. Our cubic result therefore must not be presented as the first finiteness result, and no priority is claimed for using maximal small-prime powers. The contribution isolated here is a uniform quantitative reduction at $i\ge4$, together with an explicit all-index consequence. A complete priority assessment remains to be made. The recent preprints indexed by aiXiv \cite{aixiv} include much larger finite exclusions and results for large indices, which are logically distinct from the bound proved here.
 
-The main proof no longer invokes the numerically assisted estimates in Lemma 5.5 or Theorem 5.6 of \cite{vdr}; the large-index confinement uses the algebraic orbit estimate only in its stated $j>3i/2$ range. The new prime-interval argument uses a coarse zero-free strip proved directly from Euler summation, the classical integrated explicit formula, and elementary bounds. In particular it does not assume the Riemann hypothesis or use a list of numerically certified zeros. The elementary constant checks supplied with this draft are optional and are not proof certificates for an exhaustive search. The original sharper bound as a function of $K$ remains available in Appendix~\ref{app:short}, which uses numerically assisted external estimates. The problem-specific inputs of \cite{vdr} have not been independently recertified in full; the new analytic argument and the cubic proof also require an independent audit. The source of the announced numerical $abc$ inequality is a statement archive with proof placeholders, not an independently verified proof of $abc$. Accordingly the numerical result is conditional. The note neither establishes an unconditional result of this scope nor settles the original question. An independent mathematical audit and a more complete priority search are required before journal submission.
+The main proof no longer invokes the numerically assisted estimates in Lemma 5.5 or Theorem 5.6 of \cite{vdr}; the large-index confinement uses the algebraic orbit estimate only in its stated $j>3i/2$ range. The new prime-interval argument uses a coarse zero-free strip proved directly from Euler summation, the classical integrated explicit formula, and elementary bounds. In particular it does not assume the Riemann hypothesis or use a list of numerically certified zeros. The elementary constant checks supplied with this draft are optional and are not proof certificates for an exhaustive search. The original sharper bound as a function of $K$ remains available in Appendix~\ref{app:short}, which uses numerically assisted external estimates. The problem-specific inputs of \cite{vdr} have not been independently recertified in full; the new analytic argument and the cubic proof also require an independent audit. Whether a bad triple exists below the bound remains open.
 
 
 \appendix
@@ -391,11 +391,10 @@ The proof here uses the published explicit prime-counting estimates in Lemma 5.5
 \bibitem{davenport} H. Davenport, \emph{Multiplicative Number Theory}, 2nd ed., revised by H. L. Montgomery, Springer, 1980, Chapters 12 and 17 (Hadamard product and explicit formula).
 \bibitem{pr} D. J. Platt and O. Ramar\'e, \emph{Explicit estimates: from $\Lambda(n)$ in arithmetic progressions to $\Lambda(n)/n$}, manuscript dated 20 February 2017, Lemma 2.1, \href{https://ramare-olivier.github.io/Maths/PsiTilde-12-5EM.pdf}{PDF}. Only the integrated explicit formula is used.
 \bibitem{cutoff} Plasma AI, \href{https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/cutoff_and_cubic}{Erd\H{o}s 699: cutoff 35 and the cubic case}, 2026, Sections 5--6.
-\bibitem{prior} Erd\H{o}s 699 research project (repository \texttt{zpx320/erdos-699}), \emph{Quantitative Bounds and Finiteness Results for Erd\H{o}s Problem \#699}, research preprint v0.1, 8 December 2026, Sections 2 and 4, \href{https://github.com/zpx320/erdos-699/blob/e423bb6220cda34ccb9b2b2793ec99bc176059ab/paper/main.tex}{pinned LaTeX source}.
-\bibitem{plasmaguide} Plasma AI, \href{https://erdosproblems.ai/wiki/research/erdos_699}{Erd\H{o}s 699: current results and remaining questions}, updated 19 October 2026; see the linked conditional cubic argument and earlier effectivity investigations.
+\bibitem{prior} Erd\H{o}s 699 research project (repository \texttt{zpx320/erdos-699}), \emph{Quantitative Bounds and Finiteness Results for Erd\H{o}s Problem \#699}, research preprint v0.1, revised 13 December 2026, Sections 2 and 4, \href{https://github.com/zpx320/erdos-699/blob/main/paper/main.tex}{LaTeX source}.
+\bibitem{plasmaguide} Plasma AI, \href{https://erdosproblems.ai/wiki/research/erdos_699}{Erd\H{o}s 699: current results and remaining questions}, updated 19 October 2026; see the linked cubic argument and earlier effectivity investigations.
 \bibitem{plasmaeff} Plasma AI, \href{https://erdosproblems.ai/wiki/research/erdos_699/archive/previous_bounds/effectivity}{Erd\H{o}s 699: how much of the finite exceptional set is effective?}, earlier research note, updated 22 September 2026.
-\bibitem{alp} L. Alp\"oge, \href{https://alpo.ge/statements_only.tar.gz}{Released theorem statements}, \texttt{AbcInequalityRationals.lean}, December 2026 (announced statement, proof not supplied in the archive).
-\bibitem{waterloo} \emph{Alp\"oge's 41 Lean files described}, draft 0.5, 7 December 2026, Section V.4, \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}{online statement transcription}.
+\bibitem{oai} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\emph{The abc conjecture}}, OpenAI Math Release, 11 December 2026, Theorem~A.
 \bibitem{aixiv} aiXiv, \href{https://aixiv.online/problems/erdos-699}{Erd\H{o}s Problem 699 research index}, entries 7 October--3 December 2026, consulted 9 December 2026.
 \end{thebibliography}
 \end{document}

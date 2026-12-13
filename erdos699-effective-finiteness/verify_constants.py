@@ -1,5 +1,6 @@
 """Optional exact arithmetic checks; no prime/zero search or proof audit."""
 from fractions import Fraction as F
+from math import ceil
 
 # The uniform exponent for larger i follows algebraically in Lemma 2.1.
 for i, h, rho, ratio in ((4, 2, F(17, 6), F(7, 6)),
@@ -34,16 +35,20 @@ err = F(128, 2**4096) + F(256, 2**400) + F(8, 2**1024)
 assert err < F(1, 2**390) < F(1, 2**338)
 assert F(4*1024**2, 2**512) == F(1, 2**490) < F(1, 2**338)
 
-# The announced value of K; compare log_2 of the towers symbolically.
-assert 12*8 + 90 == 186
-assert 2**186 > 2060
+# Theorem A of OpenAI, epsilon = 1/9. L = log2(K) = T_5(top).
+epsilon = F(1, 9)
+N = 1 + ceil(1 / epsilon)
+top = 10**15 * N
+assert 1 + epsilon == F(10, 9) and top == 10**16
+# L >= 2**top > 2**2060 by monotonicity.
+assert top > 2060
 assert 900 + 48*2**2060 > 2**113
 
 # Appendix only (sharper bound for general K, numerical inputs).
 assert 21*12 + F(70, 3)*16258 < 400000
 assert 1 + 7*16225 < 400000
 assert F(87, 1000)*6000/10**3 < 1
-assert 900 + 48*2**186 > 400000
+assert 900 + 48*2**2060 > 400000
 print('All optional exact arithmetic checks passed.')
 print('The general prime-pair exponent is proved algebraically in the text.')
 print('No enumeration of indices, counterexamples, primes, or zeta zeros was performed.')
