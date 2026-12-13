@@ -24,8 +24,7 @@ The main proof no longer uses the exhaustive prime-gap table, numerical prime-co
 - `main.tex`: full LaTeX source. Compile with `latexmk -pdf main.tex` or run `pdflatex main.tex` twice.
 - `verify_constants.py`: optional Python 3 standard-library exact arithmetic checks; no search or enumeration is needed for the proof. Run `python -B verify_constants.py`.
 - `verification.txt`: output of the script.
-- `REVIEW.md`: external dependencies and independent audit checklist.
 - `CHANGELOG.md`: changes from draft 0.1.
 - `SHA256SUMS`: package checksums (`sha256sum -c SHA256SUMS`).
 
-Whether an exception exists below the bound remains open. See [REVIEW.md](REVIEW.md) for the scope of independent review.
+Whether an exception exists below the bound remains open.

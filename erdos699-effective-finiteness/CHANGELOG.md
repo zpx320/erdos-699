@@ -12,4 +12,4 @@
 - Added a quantitative analytic prime-interval lemma with a coarse zero-free strip, the twice-integrated explicit formula, and explicit bounds for prime-power contributions. No numerical zeta-zero checks are used.
 - Replaced the general-K main bound by `max(2^900 K^69, 2^(2^113) K^21, 2^(2^2060))`. The old general-K result is retained in a separately labeled appendix with its numerical dependencies.
 - Clarified one cubic gcd divisibility argument. Retained the cubic proof and its constants.
-- Updated the dependency disclosure, optional exact arithmetic checks, and review checklist. No claim of independent proof certification or complete resolution is made.
+- Updated the dependency disclosure and optional exact arithmetic checks. No claim of independent proof certification or complete resolution is made.

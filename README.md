@@ -15,7 +15,7 @@ Write $T_0(t)=t$ and $T_{r+1}(t)=2^{T_r(t)}$. At $\varepsilon=1/9$, Theorem A gi
 
 Draft 0.2 avoids exhaustive prime-gap tables, numerical prime-counting estimates and numerical verification of zeta zeros. Appendix A recovers the sharper earlier bound for general $K$ using numerical inputs.
 
-[Constant checks](erdos699-effective-finiteness/verify_constants.py) · [Dependencies and review status](erdos699-effective-finiteness/REVIEW.md)
+[Constant checks](erdos699-effective-finiteness/verify_constants.py) · [Lean proof](lean/old-draft/Erdos699/OldDraft.lean)
 
 ### Lean proof of the earlier manuscript (Draft 0.1)
 
@@ -64,7 +64,6 @@ This checks the release manifest and runs the finite verifiers using only the st
 
 - [Paper](paper/main.pdf) and [source](paper/main.tex) contain the theorem statements, proof details and cited mathematical inputs.
 - [References and priority comparison](REFERENCES.md) identify published literature, manuscripts, public research records and third-party data.
-- [Review record](docs/REVIEW.md) explains which earlier claims survived consolidation and which still need supporting proofs.
 - [Reproduction notes](docs/REPRODUCING.md) distinguish exact numerical checks from external theorems. All retained scripts and data are under [certificates](certificates/).
 - [Rights and attribution](NOTICE.md) cover the third-party curve table and the absence of a project-wide license grant.
 
